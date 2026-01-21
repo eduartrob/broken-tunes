@@ -56,6 +56,64 @@ def api_songs_backup():
     conn.close()
     return jsonify(out)
 
+@app.route('/api/backup/delete/<int:backup_id>', methods=['POST'])
+def api_delete_backup(backup_id):
+    conn = get_db()
+    cur = conn.cursor()
+    # Verificamos si existe (opcional, pero recomendado)
+    cur.execute("SELECT id FROM songs_backup WHERE id = %s", (backup_id,))
+    if not cur.fetchone():
+        cur.close()
+        conn.close()
+        return jsonify({'ok': False, 'error': 'Backup not found'}), 404
+
+    # Ejecutamos el borrado
+    cur.execute("DELETE FROM songs_backup WHERE id = %s", (backup_id,))
+    conn.commit()
+    cur.close()
+    conn.close()
+    return jsonify({'ok': True, 'message': 'Backup deleted'})
+
+@app.route('/api/backup/restore/<int:backup_id>', methods=['POST'])
+def api_restore_backup(backup_id):
+    conn = get_db()
+    cur = conn.cursor()
+    
+    # 1. Obtenemos los datos del backup
+    cur.execute("SELECT original_song_id, title, artist, mp3_data FROM songs_backup WHERE id = %s", (backup_id,))
+    row = cur.fetchone()
+    
+    if not row:
+        cur.close()
+        conn.close()
+        return jsonify({'ok': False, 'error': 'Backup not found'}), 404
+        
+    original_id, title, artist, mp3_blob = row[0], row[1], row[2], row[3]
+    
+    # Convertimos blob a bytes si es necesario (igual que en tu codigo actual)
+    try:
+        mp3_bytes = bytes(mp3_blob)
+    except Exception:
+        mp3_bytes = mp3_blob
+
+    # 2. Restauramos en la tabla original 'songs'
+    # Actualizamos la canción original con los datos guardados en el backup
+    update_q = "UPDATE songs SET title = %s, artist = %s, mp3_data = %s WHERE id = %s"
+    cur.execute(update_q, (title, artist, mp3_bytes, original_id))
+    
+    # Verificamos si se actualizó algo (por si la canción original fue borrada)
+    if cur.rowcount == 0:
+        # Opcional: Si la canción original ya no existe, podrías decidir insertarla de nuevo.
+        # Por ahora devolvemos error o advertencia.
+        cur.close()
+        conn.close()
+        return jsonify({'ok': False, 'error': 'Original song ID not found (cannot restore)'}), 404
+
+    conn.commit()
+    cur.close()
+    conn.close()
+    return jsonify({'ok': True, 'message': 'Song restored successfully'})
+
 @app.route('/api/backup/<int:song_id>', methods=['POST'])
 def api_backup_song(song_id):
     # Crear una copia en songs_backup de la canción indicada
