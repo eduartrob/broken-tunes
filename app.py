@@ -4,7 +4,14 @@ from flask import Flask, jsonify, Response, send_from_directory, request, abort
 import mysql.connector
 import time
 
+import os
+
 app = Flask(__name__, static_folder='.', static_url_path='')
+
+# Leer versión desde archivo VERSION
+_version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
+with open(_version_file, 'r') as f:
+    __version__ = f.read().strip()
 
 # Configuración de base de datos (entorno local)
 DB_CONFIG = {
@@ -21,6 +28,10 @@ def get_db():
 @app.route('/')
 def index():
     return send_from_directory('.', 'index.html')
+
+@app.route('/api/version')
+def api_version():
+    return jsonify({'version': __version__})
 
 @app.route('/api/songs')
 def api_songs():
