@@ -71,7 +71,7 @@ El proyecto usa **Semantic Versioning (SemVer)**: `MAJOR.MINOR.PATCH`
 | PATCH | Correcciones de bugs |
 
 **Archivos clave:**
-- `VERSION` — Versión actual del proyecto
+- `VERSION` — Versión actual del  proyecto
 - `requirements.txt` — Dependencias de Python
 - `CHANGELOG.md` — Historial de cambios
 
