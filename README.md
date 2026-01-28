@@ -59,3 +59,28 @@ Credenciales por defecto (demo):
 - `upload_to_db.py` — script para subir desde `uploads/`.
 
 ---
+
+## 7. Versionado
+
+El proyecto usa **Semantic Versioning (SemVer)**: `MAJOR.MINOR.PATCH`
+
+| Componente | Cuándo incrementar |
+|------------|-------------------|
+| MAJOR | Cambios que rompen compatibilidad |
+| MINOR | Nueva funcionalidad compatible |
+| PATCH | Correcciones de bugs |
+
+**Archivos clave:**
+- `VERSION` — Versión actual del  proyecto
+- `requirements.txt` — Dependencias de Python
+- `CHANGELOG.md` — Historial de cambios
+
+**Endpoints:**
+- `GET /api/version` — Retorna la versión actual en JSON
+
+**Instalación de dependencias:**
+```bash
+pip install -r requirements.txt
+```
+
+---

@@ -1,7 +1,7 @@
 <a name="top"></a>
 # CHANGELOG - BROKEN TUNES
 
-**Versión actual:** v0.1.0
+**Versión actual:** v1.0.0
 
 Este archivo registra cambios importantes del proyecto. Añade una entrada nueva arriba cada vez que completes un cambio relevante.
 
