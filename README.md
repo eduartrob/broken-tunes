@@ -24,13 +24,31 @@ Equipo (roles):
 ---
 
 ## 3. Cómo ejecutar el proyecto
+
 1. Poner los archivos del proyecto en la máquina que será la rockola.
 2. Importar el SQL (archivo `backup_db.sql`) con la herramienta que prefieras.
-3. Asegurarte de tener Python 3 y ejecutar algo como `pip install flask mysql-connector-python`.
-4. Ejecutar el servidor: `python app.py`.
-5. Abrir en el navegador la dirección `http://localhost:5000` desde la tablet/PC del bar.
+3. Crear y activar un entorno virtual de Python:
+   ```bash
+   # Crear entorno virtual
+   python3 -m venv venv
+   
+   # Activar entorno (Linux/Mac)
+   source venv/bin/activate
+   
+   # Activar entorno (Windows)
+   venv\Scripts\activate
+   ```
+4. Instalar dependencias:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   O manualmente: `pip install flask mysql-connector-python`
+5. Ejecutar el servidor: `python app.py`
+6. Abrir en el navegador la dirección `http://localhost:5000` desde la tablet/PC del bar.
 
-Si algo no funciona, revisar la base de datos, las dependencias y si la app puede escuchar la base de datos. Hay varias formas de arreglarlo; prueba y error suele servir.
+> **Nota:** En sistemas Linux modernos (Debian/Ubuntu con Python 3.11+), es **obligatorio** usar un entorno virtual. Sin él, obtendrás el error "externally-managed-environment".
+
+Si algo no funciona, revisar la base de datos, las dependencias y si la app puede escuchar la base de datos.
 
 Credenciales por defecto (demo):
 - Usuario: `admin`
