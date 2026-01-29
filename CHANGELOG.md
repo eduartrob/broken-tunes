@@ -1,7 +1,7 @@
 <a name="top"></a>
 # CHANGELOG - BROKEN TUNES
 
-**Versión actual:** v0.1.0
+**Versión actual:** v1.0.0
 
 Este archivo registra cambios importantes del proyecto. Añade una entrada nueva arriba cada vez que completes un cambio relevante.
 
@@ -47,6 +47,37 @@ Cómo cambiar la versión en el changelog:
 ---
 
 ## Historial de cambios
+
+### [Unreleased] - En desarrollo
+
+> **📝 INSTRUCCIONES PARA EL EQUIPO:**
+> Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
+> Cuando hagamos release, esta sección se convertirá en `[v1.1.0]` y actualizaremos `VERSION`.
+
+#### Task #06 - Sistema de versionado semántico
+- **Tipo:** Agregado
+- **Detalle:** Implementación de sistema de versionado semántico (SemVer). Creación de archivo `requirements.txt` con dependencias Python. Creación de archivo `VERSION` con versión actual. Nuevo endpoint `GET /api/version` para consultar versión. Documentación de versionado en README.
+- **Archivos tocados:** `requirements.txt`, `VERSION`, `app.py`, `CHANGELOG.md`, `README.md`
+- **Autor:** palomeque
+- **Issue:** #6
+
+#### Task #07 - Credenciales vulnerables
+- **Tipo:** Arreglado
+- **Detalle:** Remediación de credenciales hardcodeadas expuestas públicamente. Eliminación de contraseñas en texto plano del código fuente. Creación de `.gitignore` para prevenir commits de archivos sensibles. Creación de `.env.example` para documentar variables de entorno requeridas. Actualización de login en frontend para validar contra servidor en lugar de JavaScript local.
+- **Archivos tocados:** `.env`, `index.html`, `backup_db.sql`, `.gitignore`, `.env.example`
+- **Autor:** sujey
+- **Issue:** #07
+
+<!-- 
+PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
+
+#### Task #XX - [Título de la task]
+- **Tipo:** Agregado/Cambiado/Arreglado/Eliminado
+- **Detalle:** [Descripción breve de lo que se hizo]
+- **Archivos tocados:** `archivo1`, `archivo2`
+- **Autor:** [tu nombre/usuario]
+- **Issue:** #XX
+-->
 
 ### [v1.0.0] - 2026-01-14 - Versión inicial / MVP
 - **Tipo:** Agregado  

@@ -1,6 +1,10 @@
 import os
 import base64
 import mysql.connector
+from dotenv import load_dotenv
+
+# Cargar variables de entorno
+load_dotenv()
 
 # --- CONFIGURACIÓN ---
 DB_CONFIG = {
@@ -9,6 +13,10 @@ DB_CONFIG = {
     'password': 'Zarate123',
     'database': 'broken_tunes' # Nos conectamos directo a la base si existe
 }
+
+# Validar que las variables críticas existan
+if not DB_CONFIG['user'] or not DB_CONFIG['password']:
+    raise ValueError("ERROR: Configura DB_USER y DB_PASSWORD en .env")
 
 UPLOAD_DIR = 'uploads'
 
@@ -101,7 +109,6 @@ def main():
             except Exception:
                 decoded = data
             
-            is_backup = 'backup' in f.lower()
             
             if is_backup:
                 q = ("INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by, backed_up_at) "

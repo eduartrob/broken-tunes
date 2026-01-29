@@ -1,18 +1,34 @@
 # app.py
-# Servidor Flask para BROKEN TUNES (implementación monolítica)
+# Servidor Flask para BROKEN TUNES (implementación segura)
 from flask import Flask, jsonify, Response, send_from_directory, request, abort
 import mysql.connector
-import time
+import os
+from dotenv import load_dotenv
+
+# Cargar variables de entorno
+load_dotenv()
+
+import os
 
 app = Flask(__name__, static_folder='.', static_url_path='')
+app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
+
+# Leer versión desde archivo VERSION
+_version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
+with open(_version_file, 'r') as f:
+    __version__ = f.read().strip()
 
 # Configuración de base de datos (entorno local)
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'Zarate123',   # credenciales locales por defecto
-    'database': 'broken_tunes'
+    'host': os.getenv('DB_HOST', '127.0.0.1'),
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'database': os.getenv('DB_NAME', 'broken_tunes')
 }
+
+# Validar que las variables críticas existan
+if not DB_CONFIG['user'] or not DB_CONFIG['password']:
+    raise ValueError("⚠️ ERROR: DB_USER y DB_PASSWORD deben estar definidos en .env")
 
 def get_db():
     conn = mysql.connector.connect(**DB_CONFIG)
@@ -21,6 +37,10 @@ def get_db():
 @app.route('/')
 def index():
     return send_from_directory('.', 'index.html')
+
+@app.route('/api/version')
+def api_version():
+    return jsonify({'version': __version__})
 
 @app.route('/api/songs')
 def api_songs():
@@ -116,12 +136,11 @@ def api_restore_backup(backup_id):
 
 @app.route('/api/backup/<int:song_id>', methods=['POST'])
 def api_backup_song(song_id):
-    # Crear una copia en songs_backup de la canción indicada
     backed_by = request.form.get('backed_by', 'web-ui')
     note = request.form.get('note', 'manual backup')
     conn = get_db()
     cur = conn.cursor()
-    # Obtener la canción original
+    # CORREGIDO: Usar consulta parametrizada (previene SQL injection)
     cur.execute("SELECT id, title, artist, mp3_data FROM songs WHERE id = %s", (song_id,))
     row = cur.fetchone()
     if not row:
@@ -133,7 +152,6 @@ def api_backup_song(song_id):
         mp3_bytes = bytes(mp3_blob)
     except Exception:
         mp3_bytes = mp3_blob
-    # Insertar en songs_backup
     insert_q = ("INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by, backed_up_at) "
                 "VALUES (%s, %s, %s, %s, %s, %s, NOW())")
     cur.execute(insert_q, (original_id, title, artist, mp3_bytes, note, backed_by))
@@ -143,13 +161,12 @@ def api_backup_song(song_id):
     conn.close()
     return jsonify({'ok': True, 'backup_id': backup_id})
 
-@app.route('/play/<id>')
+@app.route('/play/<int:id>')
 def play_song(id):
     conn = get_db()
     cur = conn.cursor()
-    # Consulta construida directamente para mantener el código directo y fácil de seguir
-    query = "SELECT * FROM songs WHERE id = " + id
-    cur.execute(query)
+    # CORREGIDO: SQL Injection vulnerability fixed
+    cur.execute("SELECT id, title, artist, mp3_data FROM songs WHERE id = %s", (id,))
     row = cur.fetchone()
     if not row:
         cur.close()
@@ -163,7 +180,7 @@ def play_song(id):
     cur.close()
     conn.close()
     return Response(data, mimetype='audio/mpeg',
-                    headers={"Content-Disposition": "inline; filename=\"%s.mp3\"" % row[1]})
+                    headers={"Content-Disposition": f"inline; filename=\"{row[1]}.mp3\""})
 
 @app.route('/play_backup/<int:backup_id>')
 def play_backup(backup_id):
@@ -182,21 +199,26 @@ def play_backup(backup_id):
     cur.close()
     conn.close()
     return Response(data, mimetype='audio/mpeg',
-                    headers={"Content-Disposition": "inline; filename=\"%s_backup.mp3\"" % row[1]})
+                    headers={"Content-Disposition": f"inline; filename=\"{row[1]}_backup.mp3\""})
 
 @app.route('/login', methods=['POST'])
 def login():
     username = request.form.get('username', '')
     password = request.form.get('password', '')
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("SELECT id FROM users WHERE username = %s AND password = %s", (username, password))
-    row = cur.fetchone()
-    cur.close()
-    conn.close()
-    if row:
-        return jsonify({'ok': True, 'username': username})
+    
+    # Validar contra variables de entorno
+    admin_user = os.getenv('ADMIN_USERNAME')
+    admin_pass = os.getenv('ADMIN_PASSWORD')
+    user_user = os.getenv('USER_USERNAME')
+    user_pass = os.getenv('USER_PASSWORD')
+    
+    if username == admin_user and password == admin_pass:
+        return jsonify({'ok': True, 'username': username, 'role': 'admin'})
+    elif username == user_user and password == user_pass:
+        return jsonify({'ok': True, 'username': username, 'role': 'user'})
+    
     return jsonify({'ok': False}), 401
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
