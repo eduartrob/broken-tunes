@@ -68,6 +68,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #07
 
+#### Task #23 - Documentación de entorno virtual
+- **Tipo:** Agregado
+- **Detalle:** Actualización del README con instrucciones para crear y activar entorno virtual (venv). Documentación del error "externally-managed-environment" en sistemas Linux modernos. Añadir dependencia `dotenv` al requirements.txt. Resolución de conflictos de merge con dev.
+- **Archivos tocados:** `README.md`, `requirements.txt`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #23
+
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
