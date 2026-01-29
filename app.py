@@ -1,3 +1,4 @@
+
 # app.py
 # Servidor Flask para BROKEN TUNES (implementación monolítica)
 from flask import Flask, jsonify, Response, send_from_directory, request, abort
