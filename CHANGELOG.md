@@ -75,6 +75,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** palomeque
 - **Issue:** #23
 
+#### Task #08 - Inconsistencia API/Frontend en login
+- **Tipo:** Verificado
+- **Detalle:** Se verificó que el issue "Login del frontend no usa el backend real" ya fue corregido. La función `doLogin()` en index.html ahora llama a `/login` via fetch y el backend retorna `role` correctamente. El login funciona con las credenciales definidas en `.env`.
+- **Archivos tocados:** Verificación de `index.html`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #8
+
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
