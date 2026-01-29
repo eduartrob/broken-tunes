@@ -11,9 +11,11 @@ CREATE TABLE IF NOT EXISTS users (
   password VARCHAR(100) NOT NULL
 );
 
-INSERT INTO users (username, password) VALUES
-('admin', '1234'),
-('user', 'password');
+-- ⚠️ SEGURIDAD: Las credenciales de usuarios se deben configurar
+-- manualmente después de la instalación o mediante script seguro.
+-- NO almacenar contraseñas en texto plano en archivos SQL.
+-- Ejemplo de inserción segura (usar hash en producción):
+-- INSERT INTO users (username, password_hash) VALUES ('admin', 'HASH_BCRYPT_AQUI');
 
 CREATE TABLE IF NOT EXISTS songs (
   id INT AUTO_INCREMENT PRIMARY KEY,

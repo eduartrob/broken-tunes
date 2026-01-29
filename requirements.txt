@@ -1,0 +1,5 @@
+# BROKEN TUNES - Dependencias Python
+# Instalar con: pip install -r requirements.txt
+
+flask>=2.0.0
+mysql-connector-python>=8.0.0
