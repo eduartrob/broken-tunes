@@ -75,13 +75,6 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** palomeque
 - **Issue:** #23
 
-#### Task #08 - Login no funcional deshabilitado
-- **Tipo:** Eliminado
-- **Detalle:** El formulario de login llamaba al backend pero no restringía ninguna funcionalidad. Se comentó el HTML del login para evitar confusión de usuarios. El código JS y endpoint backend se conservan para futura implementación.
-- **Archivos tocados:** `index.html`
-- **Autor:** palomeque
-- **Issue:** #8
-
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
