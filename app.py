@@ -8,10 +8,21 @@ from dotenv import load_dotenv
 # Cargar variables de entorno
 load_dotenv()
 
+import os
+
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
 
+<<<<<<< HEAD
 # Configuración de base de datos desde variables de entorno
+=======
+# Leer versión desde archivo VERSION
+_version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
+with open(_version_file, 'r') as f:
+    __version__ = f.read().strip()
+
+# Configuración de base de datos (entorno local)
+>>>>>>> origin/dev
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
     'user': os.getenv('DB_USER'),
@@ -30,6 +41,10 @@ def get_db():
 @app.route('/')
 def index():
     return send_from_directory('.', 'index.html')
+
+@app.route('/api/version')
+def api_version():
+    return jsonify({'version': __version__})
 
 @app.route('/api/songs')
 def api_songs():
