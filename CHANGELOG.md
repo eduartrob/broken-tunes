@@ -75,6 +75,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** palomeque
 - **Issue:** #23
 
+#### Task #09 - Falta de debug claro
+- **Tipo:** Arreglado
+- **Detalle:** Verificación de que el modo debug está controlado por variable de entorno (`FLASK_DEBUG`). El debug está deshabilitado por defecto (`False`) para prevenir exposición de stack traces y ejecución de código en producción. Configuración segura aplicada en `app.py`.
+- **Archivos tocados:** `app.py`, `.env`
+- **Autor:** sujey
+- **Issue:** #09
+
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
