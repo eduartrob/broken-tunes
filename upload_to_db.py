@@ -1,18 +1,24 @@
 # upload_to_db.py
-# Herramienta para subir archivos desde uploads/ a la base de datos.
-# Si el nombre del archivo contiene "backup" se guardará en songs_backup,
-# sino se catalogará en file_index.
+# Herramienta para subir archivos desde uploads/ a la base de datos (VERSIÓN SEGURA)
 
 import os
 import base64
 import mysql.connector
+from dotenv import load_dotenv
+
+# Cargar variables de entorno
+load_dotenv()
 
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': '',
-    'database': 'broken_tunes'
+    'host': os.getenv('DB_HOST', '127.0.0.1'),
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'database': os.getenv('DB_NAME', 'broken_tunes')
 }
+
+# Validar que las variables críticas existan
+if not DB_CONFIG['user'] or not DB_CONFIG['password']:
+    raise ValueError("ERROR: Configura DB_USER y DB_PASSWORD en .env")
 
 UPLOAD_DIR = 'uploads'
 

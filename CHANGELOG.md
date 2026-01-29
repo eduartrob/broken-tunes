@@ -61,6 +61,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** palomeque
 - **Issue:** #6
 
+#### Task #07 - Credenciales vulnerables
+- **Tipo:** Arreglado
+- **Detalle:** Remediación de credenciales hardcodeadas expuestas públicamente. Eliminación de contraseñas en texto plano del código fuente. Creación de `.gitignore` para prevenir commits de archivos sensibles. Creación de `.env.example` para documentar variables de entorno requeridas. Actualización de login en frontend para validar contra servidor en lugar de JavaScript local.
+- **Archivos tocados:** `.env`, `index.html`, `backup_db.sql`, `.gitignore`, `.env.example`
+- **Autor:** sujey
+- **Issue:** #07
+
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
