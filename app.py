@@ -10,7 +10,7 @@ app = Flask(__name__, static_folder='.', static_url_path='')
 DB_CONFIG = {
     'host': '127.0.0.1',
     'user': 'root',
-    'password': '',   # credenciales locales por defecto
+    'password': 'Zarate123',   # credenciales locales por defecto
     'database': 'broken_tunes'
 }
 

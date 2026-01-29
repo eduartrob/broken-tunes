@@ -9,7 +9,7 @@ app = Flask(__name__)
 DB = {
     'host': 'localhost',
     'user': 'root',
-    'password': '',
+    'password': 'Zarate123',
     'database': 'broken_tunes'
 }
 
