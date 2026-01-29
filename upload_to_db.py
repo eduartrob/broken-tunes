@@ -4,14 +4,14 @@
 # sino se catalogará en file_index.
 
 import os
-import base64
+
 import mysql.connector
 
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': '',
-    'database': 'broken_tunes'
+    'host': os.getenv('DB_HOST', '127.0.0.1'),
+    'user': os.getenv('DB_USER', 'root'), 
+    'password': os.getenv('DB_PASSWORD', ''),
+    'database': os.getenv('DB_NAME', 'broken_tunes')
 }
 
 UPLOAD_DIR = 'uploads'
@@ -30,16 +30,20 @@ def main():
         path = os.path.join(UPLOAD_DIR, f)
         if os.path.isdir(path):
             continue
+            
+        # forzar solo el uso de archivos .mp3
+        if not f.lower().endswith('.mp3'):
+            print(f"Saltando archivo no MP3: {f}")
+            continue
+
         print("Procesando", f)
         try:
             with open(path, 'rb') as fh:
                 data = fh.read()
-            # intentamos decodificar si es base64 textual
-            decoded = None
-            try:
-                decoded = base64.b64decode(data)
-            except Exception:
-                decoded = data
+            
+            # no se decodifica el archivo 
+            decoded = data
+
             is_backup = 'backup' in f.lower()
             if is_backup:
                 # Insertar directamente en songs_backup para simplificar restauraciones locales
