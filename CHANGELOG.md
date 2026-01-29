@@ -1,7 +1,7 @@
 <a name="top"></a>
 # CHANGELOG - BROKEN TUNES
 
-**Versión actual:** v0.1.0
+**Versión actual:** v1.0.0
 
 Este archivo registra cambios importantes del proyecto. Añade una entrada nueva arriba cada vez que completes un cambio relevante.
 
@@ -47,6 +47,30 @@ Cómo cambiar la versión en el changelog:
 ---
 
 ## Historial de cambios
+
+### [Unreleased] - En desarrollo
+
+> **📝 INSTRUCCIONES PARA EL EQUIPO:**
+> Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
+> Cuando hagamos release, esta sección se convertirá en `[v1.1.0]` y actualizaremos `VERSION`.
+
+#### Task #06 - Sistema de versionado semántico
+- **Tipo:** Agregado
+- **Detalle:** Implementación de sistema de versionado semántico (SemVer). Creación de archivo `requirements.txt` con dependencias Python. Creación de archivo `VERSION` con versión actual. Nuevo endpoint `GET /api/version` para consultar versión. Documentación de versionado en README.
+- **Archivos tocados:** `requirements.txt`, `VERSION`, `app.py`, `CHANGELOG.md`, `README.md`
+- **Autor:** palomeque
+- **Issue:** #6
+
+<!-- 
+PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
+
+#### Task #XX - [Título de la task]
+- **Tipo:** Agregado/Cambiado/Arreglado/Eliminado
+- **Detalle:** [Descripción breve de lo que se hizo]
+- **Archivos tocados:** `archivo1`, `archivo2`
+- **Autor:** [tu nombre/usuario]
+- **Issue:** #XX
+-->
 
 ### [v1.0.0] - 2026-01-14 - Versión inicial / MVP
 - **Tipo:** Agregado  
