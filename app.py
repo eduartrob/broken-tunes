@@ -13,12 +13,13 @@ import os
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
 
+
 # Leer versión desde archivo VERSION
 _version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
 with open(_version_file, 'r') as f:
     __version__ = f.read().strip()
 
-# Configuración de base de datos (entorno local)
+# Configuración de base de datos desde variables de entorno
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
     'user': os.getenv('DB_USER'),
