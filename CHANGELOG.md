@@ -90,6 +90,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #09
 
+#### Task #14 - SQL Injection en rutas /play
+- **Tipo:** Verificado/Arreglado
+- **Detalle:** Se verificó que las vulnerabilidades de SQL Injection en las rutas `/play/<id>` y `/old/play/<sid>` ya están corregidas. Ambas usan queries parametrizadas (`%s`) en lugar de concatenación directa. Esto previene ataques de inyección SQL que podrían comprometer la base de datos.
+- **Archivos tocados:** Verificación de `app.py` (línea 170), `server_old.py` (línea 33)
+- **Autor:** palomeque
+- **Issue:** #14
+
 
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
