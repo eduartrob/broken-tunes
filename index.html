@@ -397,6 +397,7 @@
       });
     }
 
+
     function drawBackups(list) {
       const container = document.getElementById('backups');
       container.innerHTML = '';
@@ -407,6 +408,7 @@
       list.forEach(b => {
         const d = document.createElement('div');
         d.className = 'song';
+        // --- CAMBIO AQUI: Agregamos botones Restore (↺) y Delete (✕) ---
         d.innerHTML = `
           <div class="art">⌁</div>
           <div class="meta">
@@ -414,11 +416,14 @@
             <div class="artist">by ${escapeHtml(b.backed_up_by)} at ${escapeHtml(b.backed_up_at)}</div>
           </div>
           <div class="controls">
-            <button class="playbtn" onclick="playBackup(${b.id})">Play</button>
+            <button class="playbtn" onclick="playBackup(${b.id})" title="Reproducir">▶</button>
+            <button class="backupbtn" onclick="restoreBackup(${b.id})" title="Restaurar este backup">↺</button>
+            <button class="backupbtn" onclick="deleteBackup(${b.id})" style="color:#ff5555" title="Eliminar backup">✕</button>
           </div>`;
         container.appendChild(d);
       });
     }
+    
 
     function play(id) {
       if (user_type == 'admin') {
@@ -464,8 +469,38 @@
         .catch(e => alert('Backup error'));
     }
 
+    function deleteBackup(id) {
+      if (!confirm('¿Seguro que quieres eliminar este backup permanentemente?')) return;
+      
+      fetch('/api/backup/delete/' + id, { method: 'POST' })
+        .then(r => r.json())
+        .then(j => {
+          if (j.ok) {
+            loadBackups();
+          } else {
+            alert('Error al borrar: ' + (j.error || 'Desconocido'));
+          }
+        })
+        .catch(e => alert('Error de conexión'));
+    }
+
+    function restoreBackup(id) {
+      if (!confirm(' PRECAUCIÓN: Esto sobrescribirá la canción actual con la versión del backup. ¿Continuar?')) return;
+
+      fetch('/api/backup/restore/' + id, { method: 'POST' })
+        .then(r => r.json())
+        .then(j => {
+          if (j.ok) {
+            alert('¡Restauración exitosa!');
+            loadSongs(); 
+          } else {
+            alert('Error al restaurar: ' + (j.error || 'Desconocido'));
+          }
+        })
+        .catch(e => alert('Error de conexión'));
+    }
+
     function setSpeed(v) {
-      // mantener el valor en todas las barras (hay dos inputs con id speed para diseño responsive)
       const speeds = document.querySelectorAll('#speed');
       speeds.forEach(s => { s.value = v; });
       document.getElementById('speedVal').innerText = parseFloat(v).toFixed(1);
@@ -473,7 +508,6 @@
       audio.playbackRate = parseFloat(v);
     }
 
-    // util escape básico para evitar inyección de HTML en la UI
     function escapeHtml(str) {
       if (!str && str !== 0) return '';
       return String(str).replace(/[&<>"'`=\/]/g, function (s) {
@@ -481,7 +515,6 @@
       });
     }
 
-    // carga inicial
     loadSongs();
     loadBackups();
   </script>
