@@ -90,6 +90,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #09
 
+#### Task #12 - Eliminación de Login
+- **Tipo:** Eliminado
+- **Detalle:** Eliminación completa del sistema de autenticación para acceso libre. Se eliminó la ruta `/login` del servidor y el formulario de inicio de sesión de la interfaz. Los backups se registran ahora bajo el usuario predeterminado 'web_user'.
+- **Archivos tocados:** `app.py`, `index.html`
+- **Autor:** sujey
+- **Issue:** #12
+
 
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
