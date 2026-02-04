@@ -138,23 +138,6 @@ def play_backup(backup_id):
     return Response(data, mimetype='audio/mpeg',
                     headers={"Content-Disposition": f"inline; filename=\"{row[1]}_backup.mp3\""})
 
-@app.route('/login', methods=['POST'])
-def login():
-    username = request.form.get('username', '')
-    password = request.form.get('password', '')
-    
-    # Validar contra variables de entorno
-    admin_user = os.getenv('ADMIN_USERNAME')
-    admin_pass = os.getenv('ADMIN_PASSWORD')
-    user_user = os.getenv('USER_USERNAME')
-    user_pass = os.getenv('USER_PASSWORD')
-    
-    if username == admin_user and password == admin_pass:
-        return jsonify({'ok': True, 'username': username, 'role': 'admin'})
-    elif username == user_user and password == user_pass:
-        return jsonify({'ok': True, 'username': username, 'role': 'user'})
-    
-    return jsonify({'ok': False}), 401
 
 if __name__ == '__main__':
     debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
