@@ -75,12 +75,21 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** palomeque
 - **Issue:** #23
 
+
+#### Task #08 - Inconsistencia API/Frontend en login
+- **Tipo:** Verificado
+- **Detalle:** Se verificó que el issue "Login del frontend no usa el backend real" ya fue corregido. La función `doLogin()` en index.html ahora llama a `/login` via fetch y el backend retorna `role` correctamente. El login funciona con las credenciales definidas en `.env`.
+- **Archivos tocados:** Verificación de `index.html`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #8
+
 #### Task #09 - Falta de debug claro
 - **Tipo:** Arreglado
 - **Detalle:** Verificación de que el modo debug está controlado por variable de entorno (`FLASK_DEBUG`). El debug está deshabilitado por defecto (`False`) para prevenir exposición de stack traces y ejecución de código en producción. Configuración segura aplicada en `app.py`.
 - **Archivos tocados:** `app.py`, `.env`
 - **Autor:** sujey
 - **Issue:** #09
+
 
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
