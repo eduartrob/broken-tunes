@@ -2,7 +2,7 @@
 # Herramienta para subir archivos desde uploads/ a la base de datos (VERSIÓN SEGURA)
 
 import os
-import base64
+
 import mysql.connector
 from dotenv import load_dotenv
 
@@ -11,8 +11,8 @@ load_dotenv()
 
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
-    'user': os.getenv('DB_USER'),
-    'password': os.getenv('DB_PASSWORD'),
+    'user': os.getenv('DB_USER', 'root'), 
+    'password': os.getenv('DB_PASSWORD', ''),
     'database': os.getenv('DB_NAME', 'broken_tunes')
 }
 
@@ -36,16 +36,20 @@ def main():
         path = os.path.join(UPLOAD_DIR, f)
         if os.path.isdir(path):
             continue
+            
+        # forzar solo el uso de archivos .mp3
+        if not f.lower().endswith('.mp3'):
+            print(f"Saltando archivo no MP3: {f}")
+            continue
+
         print("Procesando", f)
         try:
             with open(path, 'rb') as fh:
                 data = fh.read()
-            # intentamos decodificar si es base64 textual
-            decoded = None
-            try:
-                decoded = base64.b64decode(data)
-            except Exception:
-                decoded = data
+            
+            # no se decodifica el archivo 
+            decoded = data
+
             is_backup = 'backup' in f.lower()
             if is_backup:
                 # Insertar directamente en songs_backup para simplificar restauraciones locales

@@ -1,3 +1,4 @@
+
 # app.py
 # Servidor Flask para BROKEN TUNES (implementación segura)
 from flask import Flask, jsonify, Response, send_from_directory, request, abort
@@ -9,15 +10,22 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import os
+import os  # <--- Agregado
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
 
-# Configuración de base de datos desde variables de entorno
+# Leer versión desde archivo VERSION
+_version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
+with open(_version_file, 'r') as f:
+    __version__ = f.read().strip()
+
+# Configuración de base de datos (entorno local)
+# Configuración segura usando variables de entorno
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
-    'user': os.getenv('DB_USER'),
-    'password': os.getenv('DB_PASSWORD'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', ''), 
     'database': os.getenv('DB_NAME', 'broken_tunes')
 }
 
@@ -102,22 +110,29 @@ def api_backup_song(song_id):
 def play_song(id):
     conn = get_db()
     cur = conn.cursor()
-    # CORREGIDO: SQL Injection vulnerability fixed
-    cur.execute("SELECT id, title, artist, mp3_data FROM songs WHERE id = %s", (id,))
+    
+    # CORRECCIÓN: Uso de parámetros (%s) para prevenir Inyección SQL
+    cur.execute("SELECT * FROM songs WHERE id = %s", (id,))
+    
     row = cur.fetchone()
     if not row:
         cur.close()
         conn.close()
         abort(404)
+        
     mp3_blob = row[3]
     try:
         data = bytes(mp3_blob)
     except Exception:
         data = mp3_blob
+        
     cur.close()
     conn.close()
+    
+    # Asegúrate que row[1] sea el título. Si tu tabla cambia, ajusta el índice.
     return Response(data, mimetype='audio/mpeg',
-                    headers={"Content-Disposition": f"inline; filename=\"{row[1]}.mp3\""})
+                    headers={"Content-Disposition": "inline; filename=\"%s.mp3\"" % row[1]})
+                    
 
 @app.route('/play_backup/<int:backup_id>')
 def play_backup(backup_id):
