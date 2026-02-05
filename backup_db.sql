@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS songs (
   mp3_data LONGBLOB,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT unique_song UNIQUE (title, artist)
+
 );
 
 -- Almacenamos el MP3 aquí para facilitar despliegues locales y backups sencillos
@@ -174,6 +175,7 @@ INSERT IGNORE INTO songs (title, artist, mp3_data) VALUES('Test Song', 'Broken B
 ('Mix_123-AZ', 'Hybrid', FROM_BASE64('TXhJ')),
 ('Final Track', 'The End', FROM_BASE64('VGhlRW5k')),
 ('VeryFinalTrack', 'The End', FROM_BASE64('VmVyeUZpbmFs'))  
+
 ;
 
 -- Definición explícita y ampliada de songs_backup (ahora completa)
@@ -192,7 +194,7 @@ CREATE TABLE IF NOT EXISTS songs_backup (
 
 -- Ejemplos de backups iniciales (copiado manual para poblar)
 INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by)
-SELECT id, title, artist, mp3_data, 'initial import backup', 'import-script' FROM songs WHERE id <= 3;
+SELECT id, title, artist, NULL, 'initial import backup (cleaned)', 'import-script' FROM songs WHERE id <= 3;
 
 -- Se conserva file_index para catalogación alternativa
 CREATE TABLE IF NOT EXISTS file_index (
@@ -207,3 +209,4 @@ CREATE TABLE IF NOT EXISTS file_index (
 INSERT INTO file_index (song_id, file_path, note) VALUES
 (1, '/uploads/Test Song.mp3', 'copied to uploads and catalogued'),
 (2, NULL, 'audio stored directly in index - redundant data removed');
+
