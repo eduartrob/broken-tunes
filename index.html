@@ -85,35 +85,7 @@
       gap: 12px;
     }
 
-    /* Login box */
-    #login {
-      background: var(--glass);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
 
-    #login input {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 8px 10px;
-      color: var(--muted);
-      border-radius: 8px;
-      width: 140px;
-      outline: none;
-    }
-
-    #login button {
-      background: var(--accent);
-      color: #061206;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
 
     main.grid {
       display: grid;
@@ -309,9 +281,7 @@
         margin-bottom: 180px;
       }
 
-      #login input {
-        width: 110px;
-      }
+
     }
   </style>
 </head>
@@ -328,12 +298,7 @@
       </div>
 
       <div class="top-right">
-        <div id="login">
-          <input id="u" placeholder="username" value="" aria-label="username">
-          <input id="p" placeholder="password" value="" type="password" aria-label="password">
-          <button onclick="doLogin()">Login</button>
-          <div id="login-res" style="margin-left:8px;color:var(--muted);font-size:13px"></div>
-        </div>
+        <!-- Login removed -->
       </div>
     </header>
 
@@ -394,29 +359,9 @@
   </div>
 
   <script>
-    let user_type = 'guest';
-    function doLogin() {
-      const u = document.getElementById('u').value;
-      const p = document.getElementById('p').value;
-      // Enviar credenciales al servidor para validación segura
-      const form = new FormData();
-      form.append('username', u);
-      form.append('password', p);
-      fetch('/login', { method: 'POST', body: form })
-        .then(r => r.json())
-        .then(j => {
-          if (j.ok) {
-            user_type = j.role;
-            document.getElementById('login-res').innerText = 'Logged as ' + j.role;
-          } else {
-            document.getElementById('login-res').innerText = 'Login failed';
-          }
-        })
-        .catch(e => {
-          document.getElementById('login-res').innerText = 'Error de conexión';
-        });
-      loadBackups();
-    }
+    let user_type = 'web_user';
+    /* Login functionality removed */
+
 
     function loadSongs() {
       fetch('/api/songs')
@@ -452,6 +397,7 @@
       });
     }
 
+
     function drawBackups(list) {
       const container = document.getElementById('backups');
       container.innerHTML = '';
@@ -462,6 +408,7 @@
       list.forEach(b => {
         const d = document.createElement('div');
         d.className = 'song';
+        // --- CAMBIO AQUI: Agregamos botones Restore (↺) y Delete (✕) ---
         d.innerHTML = `
           <div class="art">⌁</div>
           <div class="meta">
@@ -469,11 +416,14 @@
             <div class="artist">by ${escapeHtml(b.backed_up_by)} at ${escapeHtml(b.backed_up_at)}</div>
           </div>
           <div class="controls">
-            <button class="playbtn" onclick="playBackup(${b.id})">Play</button>
+            <button class="playbtn" onclick="playBackup(${b.id})" title="Reproducir">▶</button>
+            <button class="backupbtn" onclick="restoreBackup(${b.id})" title="Restaurar este backup">↺</button>
+            <button class="backupbtn" onclick="deleteBackup(${b.id})" style="color:#ff5555" title="Eliminar backup">✕</button>
           </div>`;
         container.appendChild(d);
       });
     }
+    
 
     function play(id) {
       if (user_type == 'admin') {
@@ -519,8 +469,38 @@
         .catch(e => alert('Backup error'));
     }
 
+    function deleteBackup(id) {
+      if (!confirm('¿Seguro que quieres eliminar este backup permanentemente?')) return;
+      
+      fetch('/api/backup/delete/' + id, { method: 'POST' })
+        .then(r => r.json())
+        .then(j => {
+          if (j.ok) {
+            loadBackups();
+          } else {
+            alert('Error al borrar: ' + (j.error || 'Desconocido'));
+          }
+        })
+        .catch(e => alert('Error de conexión'));
+    }
+
+    function restoreBackup(id) {
+      if (!confirm(' PRECAUCIÓN: Esto sobrescribirá la canción actual con la versión del backup. ¿Continuar?')) return;
+
+      fetch('/api/backup/restore/' + id, { method: 'POST' })
+        .then(r => r.json())
+        .then(j => {
+          if (j.ok) {
+            alert('¡Restauración exitosa!');
+            loadSongs(); 
+          } else {
+            alert('Error al restaurar: ' + (j.error || 'Desconocido'));
+          }
+        })
+        .catch(e => alert('Error de conexión'));
+    }
+
     function setSpeed(v) {
-      // mantener el valor en todas las barras (hay dos inputs con id speed para diseño responsive)
       const speeds = document.querySelectorAll('#speed');
       speeds.forEach(s => { s.value = v; });
       document.getElementById('speedVal').innerText = parseFloat(v).toFixed(1);
@@ -528,7 +508,6 @@
       audio.playbackRate = parseFloat(v);
     }
 
-    // util escape básico para evitar inyección de HTML en la UI
     function escapeHtml(str) {
       if (!str && str !== 0) return '';
       return String(str).replace(/[&<>"'`=\/]/g, function (s) {
@@ -536,7 +515,6 @@
       });
     }
 
-    // carga inicial
     loadSongs();
     loadBackups();
   </script>
