@@ -1,5 +1,5 @@
 import os
-import base64
+
 import mysql.connector
 from dotenv import load_dotenv
 
@@ -13,6 +13,10 @@ DB_CONFIG = {
     'password': os.getenv('DB_PASSWORD', 'MyComplexPass_123!'),
     'database': os.getenv('DB_NAME', 'broken_tunes') # Nos conectamos directo a la base si existe
 }
+
+# Validar que las variables críticas existan
+if not DB_CONFIG['user'] or not DB_CONFIG['password']:
+    raise ValueError("ERROR: Configura DB_USER y DB_PASSWORD en .env")
 
 # Validar que las variables críticas existan
 if not DB_CONFIG['user'] or not DB_CONFIG['password']:

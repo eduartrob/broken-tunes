@@ -1,3 +1,4 @@
+
 # app.py
 # Servidor Flask para BROKEN TUNES (implementación segura)
 from flask import Flask, jsonify, Response, send_from_directory, request, abort
@@ -9,6 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import os
+import os  # <--- Agregado
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
@@ -173,13 +175,17 @@ def play_song(id):
         cur.close()
         conn.close()
         abort(404)
+        
     mp3_blob = row[3]
     try:
         data = bytes(mp3_blob)
     except Exception:
         data = mp3_blob
+        
     cur.close()
     conn.close()
+    
+    # Asegúrate que row[1] sea el título. Si tu tabla cambia, ajusta el índice.
     return Response(data, mimetype='audio/mpeg',
                     headers={"Content-Disposition": f"inline; filename=\"{row[1]}.mp3\""})
 
