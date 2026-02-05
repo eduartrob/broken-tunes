@@ -85,35 +85,7 @@
       gap: 12px;
     }
 
-    /* Login box */
-    #login {
-      background: var(--glass);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
 
-    #login input {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 8px 10px;
-      color: var(--muted);
-      border-radius: 8px;
-      width: 140px;
-      outline: none;
-    }
-
-    #login button {
-      background: var(--accent);
-      color: #061206;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
 
     main.grid {
       display: grid;
@@ -309,9 +281,7 @@
         margin-bottom: 180px;
       }
 
-      #login input {
-        width: 110px;
-      }
+
     }
   </style>
 </head>
@@ -328,12 +298,7 @@
       </div>
 
       <div class="top-right">
-        <div id="login">
-          <input id="u" placeholder="username" value="" aria-label="username">
-          <input id="p" placeholder="password" value="" type="password" aria-label="password">
-          <button onclick="doLogin()">Login</button>
-          <div id="login-res" style="margin-left:8px;color:var(--muted);font-size:13px"></div>
-        </div>
+        <!-- Login removed -->
       </div>
     </header>
 
@@ -394,29 +359,9 @@
   </div>
 
   <script>
-    let user_type = 'guest';
-    function doLogin() {
-      const u = document.getElementById('u').value;
-      const p = document.getElementById('p').value;
-      // Enviar credenciales al servidor para validación segura
-      const form = new FormData();
-      form.append('username', u);
-      form.append('password', p);
-      fetch('/login', { method: 'POST', body: form })
-        .then(r => r.json())
-        .then(j => {
-          if (j.ok) {
-            user_type = j.role;
-            document.getElementById('login-res').innerText = 'Logged as ' + j.role;
-          } else {
-            document.getElementById('login-res').innerText = 'Login failed';
-          }
-        })
-        .catch(e => {
-          document.getElementById('login-res').innerText = 'Error de conexión';
-        });
-      loadBackups();
-    } 
+    let user_type = 'web_user';
+    /* Login functionality removed */
+
 
     function loadSongs() {
       fetch('/api/songs')

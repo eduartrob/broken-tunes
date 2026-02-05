@@ -91,6 +91,22 @@ Cómo cambiar la versión en el changelog:
 - **Issue:** #09
 
 
+#### Task #14 - SQL Injection en rutas /play
+- **Tipo:** Verificado/Arreglado
+- **Detalle:** Se verificó que la vulnerabilidad de SQL Injection en la ruta `/play/<id>` ya está corregida. Se usa query parametrizada (`%s`) en lugar de concatenación directa. Esto previene ataques de inyección SQL que podrían comprometer la base de datos.  
+- **Archivos tocados:** Verificación de `app.py` (línea 170)
+- **Autor:** palomeque
+- **Issue:** #14
+
+#### Task #12 - Eliminación de Login
+- **Tipo:** Eliminado
+- **Detalle:** Eliminación completa del sistema de autenticación para acceso libre. Se eliminó la ruta `/login` del servidor y el formulario de inicio de sesión de la interfaz. Los backups se registran ahora bajo el usuario predeterminado 'web_user'.
+- **Archivos tocados:** `app.py`, `index.html`
+- **Autor:** sujey
+- **Issue:** #12
+
+
+
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
