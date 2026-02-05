@@ -1,28 +1,36 @@
 
 # app.py
-# Servidor Flask para BROKEN TUNES (implementación monolítica)
+# Servidor Flask para BROKEN TUNES (implementación segura)
 from flask import Flask, jsonify, Response, send_from_directory, request, abort
 import mysql.connector
-import time
+import os
+from dotenv import load_dotenv
+
+# Cargar variables de entorno
+load_dotenv()
 
 import os
 import os  # <--- Agregado
 
 app = Flask(__name__, static_folder='.', static_url_path='')
+app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
 
 # Leer versión desde archivo VERSION
 _version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
 with open(_version_file, 'r') as f:
     __version__ = f.read().strip()
 
-# Configuración de base de datos (entorno local)
-# Configuración segura usando variables de entorno
+# Configuración de base de datos desde variables de entorno
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
-    'user': os.getenv('DB_USER', 'root'),
-    'password': os.getenv('DB_PASSWORD', ''), 
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
     'database': os.getenv('DB_NAME', 'broken_tunes')
 }
+
+# Validar que las variables críticas existan
+if not DB_CONFIG['user'] or not DB_CONFIG['password']:
+    raise ValueError("⚠️ ERROR: DB_USER y DB_PASSWORD deben estar definidos en .env")
 
 def get_db():
     conn = mysql.connector.connect(**DB_CONFIG)
@@ -70,14 +78,71 @@ def api_songs_backup():
     conn.close()
     return jsonify(out)
 
+@app.route('/api/backup/delete/<int:backup_id>', methods=['POST'])
+def api_delete_backup(backup_id):
+    conn = get_db()
+    cur = conn.cursor()
+    # Verificamos si existe (opcional, pero recomendado)
+    cur.execute("SELECT id FROM songs_backup WHERE id = %s", (backup_id,))
+    if not cur.fetchone():
+        cur.close()
+        conn.close()
+        return jsonify({'ok': False, 'error': 'Backup not found'}), 404
+
+    # Ejecutamos el borrado
+    cur.execute("DELETE FROM songs_backup WHERE id = %s", (backup_id,))
+    conn.commit()
+    cur.close()
+    conn.close()
+    return jsonify({'ok': True, 'message': 'Backup deleted'})
+
+@app.route('/api/backup/restore/<int:backup_id>', methods=['POST'])
+def api_restore_backup(backup_id):
+    conn = get_db()
+    cur = conn.cursor()
+    
+    # 1. Obtenemos los datos del backup
+    cur.execute("SELECT original_song_id, title, artist, mp3_data FROM songs_backup WHERE id = %s", (backup_id,))
+    row = cur.fetchone()
+    
+    if not row:
+        cur.close()
+        conn.close()
+        return jsonify({'ok': False, 'error': 'Backup not found'}), 404
+        
+    original_id, title, artist, mp3_blob = row[0], row[1], row[2], row[3]
+    
+    # Convertimos blob a bytes si es necesario (igual que en tu codigo actual)
+    try:
+        mp3_bytes = bytes(mp3_blob)
+    except Exception:
+        mp3_bytes = mp3_blob
+
+    # 2. Restauramos en la tabla original 'songs'
+    # Actualizamos la canción original con los datos guardados en el backup
+    update_q = "UPDATE songs SET title = %s, artist = %s, mp3_data = %s WHERE id = %s"
+    cur.execute(update_q, (title, artist, mp3_bytes, original_id))
+    
+    # Verificamos si se actualizó algo (por si la canción original fue borrada)
+    if cur.rowcount == 0:
+        # Opcional: Si la canción original ya no existe, podrías decidir insertarla de nuevo.
+        # Por ahora devolvemos error o advertencia.
+        cur.close()
+        conn.close()
+        return jsonify({'ok': False, 'error': 'Original song ID not found (cannot restore)'}), 404
+
+    conn.commit()
+    cur.close()
+    conn.close()
+    return jsonify({'ok': True, 'message': 'Song restored successfully'})
+
 @app.route('/api/backup/<int:song_id>', methods=['POST'])
 def api_backup_song(song_id):
-    # Crear una copia en songs_backup de la canción indicada
     backed_by = request.form.get('backed_by', 'web-ui')
     note = request.form.get('note', 'manual backup')
     conn = get_db()
     cur = conn.cursor()
-    # Obtener la canción original
+    # CORREGIDO: Usar consulta parametrizada (previene SQL injection)
     cur.execute("SELECT id, title, artist, mp3_data FROM songs WHERE id = %s", (song_id,))
     row = cur.fetchone()
     if not row:
@@ -89,7 +154,6 @@ def api_backup_song(song_id):
         mp3_bytes = bytes(mp3_blob)
     except Exception:
         mp3_bytes = mp3_blob
-    # Insertar en songs_backup
     insert_q = ("INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by, backed_up_at) "
                 "VALUES (%s, %s, %s, %s, %s, %s, NOW())")
     cur.execute(insert_q, (original_id, title, artist, mp3_bytes, note, backed_by))
@@ -99,14 +163,12 @@ def api_backup_song(song_id):
     conn.close()
     return jsonify({'ok': True, 'backup_id': backup_id})
 
-@app.route('/play/<id>')
+@app.route('/play/<int:id>')
 def play_song(id):
     conn = get_db()
     cur = conn.cursor()
-    
-    # CORRECCIÓN: Uso de parámetros (%s) para prevenir Inyección SQL
-    cur.execute("SELECT * FROM songs WHERE id = %s", (id,))
-    
+    # CORREGIDO: SQL Injection vulnerability fixed
+    cur.execute("SELECT id, title, artist, mp3_data FROM songs WHERE id = %s", (id,))
     row = cur.fetchone()
     if not row:
         cur.close()
@@ -124,8 +186,7 @@ def play_song(id):
     
     # Asegúrate que row[1] sea el título. Si tu tabla cambia, ajusta el índice.
     return Response(data, mimetype='audio/mpeg',
-                    headers={"Content-Disposition": "inline; filename=\"%s.mp3\"" % row[1]})
-                    
+                    headers={"Content-Disposition": f"inline; filename=\"{row[1]}.mp3\""})
 
 @app.route('/play_backup/<int:backup_id>')
 def play_backup(backup_id):
@@ -144,21 +205,9 @@ def play_backup(backup_id):
     cur.close()
     conn.close()
     return Response(data, mimetype='audio/mpeg',
-                    headers={"Content-Disposition": "inline; filename=\"%s_backup.mp3\"" % row[1]})
+                    headers={"Content-Disposition": f"inline; filename=\"{row[1]}_backup.mp3\""})
 
-@app.route('/login', methods=['POST'])
-def login():
-    username = request.form.get('username', '')
-    password = request.form.get('password', '')
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("SELECT id FROM users WHERE username = %s AND password = %s", (username, password))
-    row = cur.fetchone()
-    cur.close()
-    conn.close()
-    if row:
-        return jsonify({'ok': True, 'username': username})
-    return jsonify({'ok': False}), 401
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)

@@ -61,6 +61,52 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** palomeque
 - **Issue:** #6
 
+#### Task #07 - Credenciales vulnerables
+- **Tipo:** Arreglado
+- **Detalle:** Remediación de credenciales hardcodeadas expuestas públicamente. Eliminación de contraseñas en texto plano del código fuente. Creación de `.gitignore` para prevenir commits de archivos sensibles. Creación de `.env.example` para documentar variables de entorno requeridas. Actualización de login en frontend para validar contra servidor en lugar de JavaScript local.
+- **Archivos tocados:** `.env`, `index.html`, `backup_db.sql`, `.gitignore`, `.env.example`
+- **Autor:** sujey
+- **Issue:** #07
+
+#### Task #23 - Documentación de entorno virtual
+- **Tipo:** Agregado
+- **Detalle:** Actualización del README con instrucciones para crear y activar entorno virtual (venv). Documentación del error "externally-managed-environment" en sistemas Linux modernos. Añadir dependencia `dotenv` al requirements.txt. Resolución de conflictos de merge con dev.
+- **Archivos tocados:** `README.md`, `requirements.txt`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #23
+
+
+#### Task #08 - Inconsistencia API/Frontend en login
+- **Tipo:** Verificado
+- **Detalle:** Se verificó que el issue "Login del frontend no usa el backend real" ya fue corregido. La función `doLogin()` en index.html ahora llama a `/login` via fetch y el backend retorna `role` correctamente. El login funciona con las credenciales definidas en `.env`.
+- **Archivos tocados:** Verificación de `index.html`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #8
+
+#### Task #09 - Falta de debug claro
+- **Tipo:** Arreglado
+- **Detalle:** Verificación de que el modo debug está controlado por variable de entorno (`FLASK_DEBUG`). El debug está deshabilitado por defecto (`False`) para prevenir exposición de stack traces y ejecución de código en producción. Configuración segura aplicada en `app.py`.
+- **Archivos tocados:** `app.py`, `.env`
+- **Autor:** sujey
+- **Issue:** #09
+
+
+#### Task #14 - SQL Injection en rutas /play
+- **Tipo:** Verificado/Arreglado
+- **Detalle:** Se verificó que la vulnerabilidad de SQL Injection en la ruta `/play/<id>` ya está corregida. Se usa query parametrizada (`%s`) en lugar de concatenación directa. Esto previene ataques de inyección SQL que podrían comprometer la base de datos.  
+- **Archivos tocados:** Verificación de `app.py` (línea 170)
+- **Autor:** palomeque
+- **Issue:** #14
+
+#### Task #12 - Eliminación de Login
+- **Tipo:** Eliminado
+- **Detalle:** Eliminación completa del sistema de autenticación para acceso libre. Se eliminó la ruta `/login` del servidor y el formulario de inicio de sesión de la interfaz. Los backups se registran ahora bajo el usuario predeterminado 'web_user'.
+- **Archivos tocados:** `app.py`, `index.html`
+- **Autor:** sujey
+- **Issue:** #12
+
+
+
 <!-- 
 PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
 
