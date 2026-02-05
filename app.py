@@ -15,7 +15,6 @@ import os  # <--- Agregado
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY', 'fallback-key-change-me')
 
-
 # Leer versión desde archivo VERSION
 _version_file = os.path.join(os.path.dirname(__file__), 'VERSION')
 with open(_version_file, 'r') as f:
