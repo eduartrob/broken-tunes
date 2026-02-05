@@ -189,7 +189,8 @@ CREATE TABLE IF NOT EXISTS songs_backup (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   backup_note VARCHAR(255) DEFAULT 'periodic backup',
   backed_up_by VARCHAR(100) DEFAULT 'system',
-  backed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  backed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (original_song_id) REFERENCES songs(id) ON DELETE SET NULL
 );
 
 -- Ejemplos de backups iniciales (copiado manual para poblar)
@@ -201,11 +202,11 @@ CREATE TABLE IF NOT EXISTS file_index (
   id INT AUTO_INCREMENT PRIMARY KEY,
   song_id INT NULL,
   file_path VARCHAR(500) DEFAULT NULL,
-  mp3_data LONGBLOB,
   note VARCHAR(255),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE
 );
 
-INSERT INTO file_index (song_id, file_path, mp3_data, note) VALUES
-(1, '/uploads/Test Song.mp3', NULL, 'copied to uploads and catalogued'),
-(2, NULL, FROM_BASE64('U29tZUF1ZGlvX2luX2luZGV4'), 'audio stored directly in index');
+INSERT INTO file_index (song_id, file_path, note) VALUES
+(1, '/uploads/Test Song.mp3', 'copied to uploads and catalogued'),
+(2, NULL, 'audio stored directly in index - redundant data removed');

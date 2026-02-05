@@ -8,10 +8,10 @@ load_dotenv()
 
 # --- CONFIGURACIÓN ---
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'Zarate123',
-    'database': 'broken_tunes' # Nos conectamos directo a la base si existe
+    'host': os.getenv('DB_HOST', '127.0.0.1'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', 'MyComplexPass_123!'),
+    'database': os.getenv('DB_NAME', 'broken_tunes') # Nos conectamos directo a la base si existe
 }
 
 # Validar que las variables críticas existan
@@ -26,7 +26,11 @@ def main():
     # 1. CONEXIÓN Y CREACIÓN DE BASE DE DATOS
     try:
         # Primero conectamos sin base de datos para crearla si falta
-        conn_init = mysql.connector.connect(host='127.0.0.1', user='root', password='Zarate123')
+        conn_init = mysql.connector.connect(
+            host=DB_CONFIG['host'],
+            user=DB_CONFIG['user'],
+            password=DB_CONFIG['password']
+        )
         cur_init = conn_init.cursor()
         cur_init.execute("CREATE DATABASE IF NOT EXISTS broken_tunes")
         cur_init.close()
@@ -44,6 +48,17 @@ def main():
     # 2. CREACIÓN DE TABLAS (Manual para evitar errores de lectura)
     print("2. Creando tablas...")
     try:
+        # Tabla principal de canciones (NECESARIA para las foreign keys)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS songs (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(200),
+                artist VARCHAR(200),
+                mp3_data LONGBLOB,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
         # Tabla para backups
         cur.execute("""
             CREATE TABLE IF NOT EXISTS songs_backup (
@@ -54,7 +69,8 @@ def main():
                 mp3_data LONGBLOB,
                 backup_note TEXT,
                 backed_up_by VARCHAR(100),
-                backed_up_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                backed_up_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (original_song_id) REFERENCES songs(id) ON DELETE SET NULL
             )
         """)
         
@@ -64,8 +80,9 @@ def main():
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 song_id INT,
                 file_path VARCHAR(255),
-                mp3_data LONGBLOB,
-                note TEXT
+                # quite la columna de mp3 porque ya estaba repetida
+                note TEXT,
+                FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE
             )
         """)
         
@@ -109,14 +126,19 @@ def main():
             except Exception:
                 decoded = data
             
+            # Determinar si es backup basado en el nombre
+            is_backup = 'backup' in f.lower()
+            
             
             if is_backup:
                 q = ("INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by, backed_up_at) "
                      "VALUES (%s, %s, %s, %s, %s, %s, NOW())")
                 cur.execute(q, (None, f, 'uploader', decoded, 'uploaded backup file', 'upload_to_db'))
             else:
-                cur.execute("INSERT INTO file_index (song_id, file_path, mp3_data, note) VALUES (%s, %s, %s, %s)",
-                            (None, path, decoded, 'uploaded via upload_to_db.py'))
+                # aqui no guardamos el mp3 duplicado
+                query = "INSERT INTO file_index (song_id, file_path, note) VALUES (%s, %s, %s)"
+                print(f"   [LOG] Ejecutando query optimizado: {query}")
+                cur.execute(query, (None, path, 'uploaded via upload_to_db.py'))
             
             conn.commit()
             count += 1
