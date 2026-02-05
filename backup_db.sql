@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
   password VARCHAR(100) NOT NULL
 );
 
--- ⚠️ SEGURIDAD: Las credenciales de usuarios se deben configurar
+--  SEGURIDAD: Las credenciales de usuarios se deben configurar
 -- manualmente después de la instalación o mediante script seguro.
 -- NO almacenar contraseñas en texto plano en archivos SQL.
 -- Ejemplo de inserción segura (usar hash en producción):
@@ -22,13 +22,13 @@ CREATE TABLE IF NOT EXISTS songs (
   title VARCHAR(200),
   artist VARCHAR(200),
   mp3_data LONGBLOB,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT unique_song UNIQUE (title, artist)
 );
 
 -- Almacenamos el MP3 aquí para facilitar despliegues locales y backups sencillos
 -- Inserciones de ejemplo con cadenas base64 cortas (simulan el binario)
-INSERT INTO songs (title, artist, mp3_data) VALUES
-('Test Song', 'Broken Band', FROM_BASE64('U29tZQ==')),
+INSERT IGNORE INTO songs (title, artist, mp3_data) VALUES('Test Song', 'Broken Band', FROM_BASE64('U29tZQ==')),
 ('Sunny Day', 'Lazy Artist', FROM_BASE64('QXVkaW8=')),
 ('Night Drive', 'Neon Roads', FROM_BASE64('VGVzdA==')),
 ('Coffee Break', 'Minimalista', FROM_BASE64('QmFzZTY0')),
@@ -37,9 +37,7 @@ INSERT INTO songs (title, artist, mp3_data) VALUES
 ('Ambient Space', 'Drift', FROM_BASE64('U2hvcnQ=')),
 ('Tiny Loop', 'Loopers', FROM_BASE64('QmVhdA==')),
 ('Base64 Jam', 'Encoderz', FROM_BASE64('QXVkaW8x')),
-('Duplicate Title', 'Echoes', FROM_BASE64('QXVkaW8y')),
 ('Duplicate Title', 'Echoes', FROM_BASE64('QXVkaW8z')),
-('Remix One', 'DJ Test', FROM_BASE64('UmVtaXg=')),
 ('Remix One', 'DJ Test', FROM_BASE64('UmVtaXgy')),
 ('Track 01', 'Factory', FROM_BASE64('VHJhY2sx')),
 ('Track 02', 'Factory', FROM_BASE64('VHJhY2sy')),
@@ -105,9 +103,8 @@ INSERT INTO songs (title, artist, mp3_data) VALUES
 ('Comma,Separated,Name', 'CSV Band', FROM_BASE64('Q1NW')),
 ('Tab\tName', 'Whitespace', FROM_BASE64('V2hpdGVzcGFjZQ==')),
 ('New\nLine', 'Whitespace', FROM_BASE64('TmV3TGluZQ==')),
-('Emoji 🙂', 'Icons', FROM_BASE64('RW1vamk=')),
+('Emoji Smile', 'Icons', FROM_BASE64('RW1vamk=')),
 ('Duplicate 1', 'Dupers', FROM_BASE64('RHVwMQ==')),
-('Duplicate 1', 'Dupers', FROM_BASE64('RHVwMg==')),
 ('Duplicate 2', 'Dupers', FROM_BASE64('RHVwMw==')),
 ('Spam Track', 'Noise', FROM_BASE64('U3BhbQ==')),
 ('Noise 1', 'Noise', FROM_BASE64('Tm9pc2Ux')),
