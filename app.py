@@ -23,8 +23,8 @@ with open(_version_file, 'r') as f:
 # Configuración de base de datos desde variables de entorno
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
-    'user': os.getenv('DB_USER', 'root'),
-    'password': os.getenv('DB_PASSWORD', ''), 
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
     'database': os.getenv('DB_NAME', 'broken_tunes')
 }
 
@@ -119,22 +119,43 @@ def api_restore_backup(backup_id):
         mp3_bytes = mp3_blob
 
     # 2. Restauramos en la tabla original 'songs'
-    # Actualizamos la canción original con los datos guardados en el backup
-    update_q = "UPDATE songs SET title = %s, artist = %s, mp3_data = %s WHERE id = %s"
-    cur.execute(update_q, (title, artist, mp3_bytes, original_id))
-    
-    # Verificamos si se actualizó algo (por si la canción original fue borrada)
-    if cur.rowcount == 0:
-        # Opcional: Si la canción original ya no existe, podrías decidir insertarla de nuevo.
-        # Por ahora devolvemos error o advertencia.
+    if original_id is None:
+        # Si no hay original_song_id, insertamos como nueva canción
+        insert_q = "INSERT INTO songs (title, artist, mp3_data) VALUES (%s, %s, %s)"
+        cur.execute(insert_q, (title, artist, mp3_bytes))
+        new_song_id = cur.lastrowid
+        
+        # Actualizamos el backup para que apunte a la nueva canción
+        cur.execute("UPDATE songs_backup SET original_song_id = %s WHERE id = %s", (new_song_id, backup_id))
+        
+        conn.commit()
         cur.close()
         conn.close()
-        return jsonify({'ok': False, 'error': 'Original song ID not found (cannot restore)'}), 404
+        return jsonify({'ok': True, 'message': 'Backup restored as new song', 'song_id': new_song_id})
+    else:
+        # Actualizamos la canción original con los datos guardados en el backup
+        update_q = "UPDATE songs SET title = %s, artist = %s, mp3_data = %s WHERE id = %s"
+        cur.execute(update_q, (title, artist, mp3_bytes, original_id))
+        
+        # Verificamos si se actualizó algo (por si la canción original fue borrada)
+        if cur.rowcount == 0:
+            # La canción original ya no existe, insertamos como nueva
+            insert_q = "INSERT INTO songs (title, artist, mp3_data) VALUES (%s, %s, %s)"
+            cur.execute(insert_q, (title, artist, mp3_bytes))
+            new_song_id = cur.lastrowid
+            
+            # Actualizamos el backup para que apunte a la nueva canción
+            cur.execute("UPDATE songs_backup SET original_song_id = %s WHERE id = %s", (new_song_id, backup_id))
+            
+            conn.commit()
+            cur.close()
+            conn.close()
+            return jsonify({'ok': True, 'message': 'Original song not found, restored as new song', 'song_id': new_song_id})
 
     conn.commit()
     cur.close()
     conn.close()
-    return jsonify({'ok': True, 'message': 'Song restored successfully'})
+    return jsonify({'ok': True, 'message': 'Backup restored successfully'})
 
 @app.route('/api/backup/<int:song_id>', methods=['POST'])
 def api_backup_song(song_id):
@@ -167,10 +188,8 @@ def api_backup_song(song_id):
 def play_song(id):
     conn = get_db()
     cur = conn.cursor()
-    
-    # CORRECCIÓN: Uso de parámetros (%s) para prevenir Inyección SQL
-    cur.execute("SELECT * FROM songs WHERE id = %s", (id,))
-    
+    # CORREGIDO: SQL Injection vulnerability fixed
+    cur.execute("SELECT id, title, artist, mp3_data FROM songs WHERE id = %s", (id,))
     row = cur.fetchone()
     if not row:
         cur.close()
@@ -188,8 +207,7 @@ def play_song(id):
     
     # Asegúrate que row[1] sea el título. Si tu tabla cambia, ajusta el índice.
     return Response(data, mimetype='audio/mpeg',
-                    headers={"Content-Disposition": "inline; filename=\"%s.mp3\"" % row[1]})
-                    
+                    headers={"Content-Disposition": f"inline; filename=\"{row[1]}.mp3\""})
 
 @app.route('/play_backup/<int:backup_id>')
 def play_backup(backup_id):

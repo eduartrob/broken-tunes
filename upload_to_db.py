@@ -8,10 +8,10 @@ load_dotenv()
 
 # --- CONFIGURACIÓN ---
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'Zarate123',
-    'database': 'broken_tunes' # Nos conectamos directo a la base si existe
+    'host': os.getenv('DB_HOST', '127.0.0.1'),
+    'user': os.getenv('DB_USER', 'eduartrob'),
+    'password': os.getenv('DB_PASSWORD', 'eduartrob'),
+    'database': os.getenv('DB_NAME', 'broken_tunes')
 }
 
 # Validar que las variables críticas existan
@@ -26,7 +26,11 @@ def main():
     # 1. CONEXIÓN Y CREACIÓN DE BASE DE DATOS
     try:
         # Primero conectamos sin base de datos para crearla si falta
-        conn_init = mysql.connector.connect(host='127.0.0.1', user='root', password='Zarate123')
+        conn_init = mysql.connector.connect(
+            host='127.0.0.1', 
+            user=DB_CONFIG['user'], 
+            password=DB_CONFIG['password']
+        )
         cur_init = conn_init.cursor()
         cur_init.execute("CREATE DATABASE IF NOT EXISTS broken_tunes")
         cur_init.close()
@@ -69,18 +73,6 @@ def main():
             )
         """)
         
-        # Tabla de usuarios (por si acaso la app la pide)
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS users (
-                id INT AUTO_INCREMENT PRIMARY KEY,
-                username VARCHAR(50),
-                password VARCHAR(50),
-                role VARCHAR(20)
-            )
-        """)
-        # Insertamos usuario admin si no existe
-        cur.execute("INSERT IGNORE INTO users (id, username, password, role) VALUES (1, 'admin', 'admin123', 'admin')")
-        
         print("✅ Tablas verificadas.")
         
     except Exception as e:
@@ -102,21 +94,51 @@ def main():
             with open(path, 'rb') as fh:
                 data = fh.read()
             
-            # Decodificar base64 si es necesario
-            decoded = None
-            try:
-                decoded = base64.b64decode(data)
-            except Exception:
-                decoded = data
+            # Detectar si es backup por el nombre del archivo
+            is_backup = 'backup' in f.lower()
             
+            # Detectar si el archivo es Base64 o binario
+            import base64
+            decoded = None
+            is_base64 = False
+            
+            # Verificar si es Base64: debe ser texto ASCII y decodificable
+            try:
+                # Si es Base64, debe ser texto ASCII
+                text_data = data.decode('ascii')
+                # Intentar decodificar
+                decoded = base64.b64decode(text_data)
+                is_base64 = True
+                print(f"   📝 {f} es Base64, decodificado correctamente")
+            except (UnicodeDecodeError, Exception):
+                # No es Base64, es binario directo - RECHAZAR
+                print(f"   ❌ {f} es MP3 binario - RECHAZADO (solo se aceptan archivos Base64)")
+                continue
+            
+            # Validar que se decodificó correctamente
+            if not is_base64 or decoded is None:
+                print(f"   ❌ Error: {f} no pudo ser procesado")
+                continue
             
             if is_backup:
                 q = ("INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by, backed_up_at) "
                      "VALUES (%s, %s, %s, %s, %s, %s, NOW())")
                 cur.execute(q, (None, f, 'uploader', decoded, 'uploaded backup file', 'upload_to_db'))
             else:
-                cur.execute("INSERT INTO file_index (song_id, file_path, mp3_data, note) VALUES (%s, %s, %s, %s)",
-                            (None, path, decoded, 'uploaded via upload_to_db.py'))
+                # Extraer título y artista del nombre del archivo
+                title = f.replace('.mp3', '').replace('.txt', '').replace('_', ' ')
+                artist = 'Unknown Artist'
+                
+                # Verificar si ya existe una canción con el mismo título y artista
+                cur.execute("SELECT id FROM songs WHERE title = %s AND artist = %s", (title, artist))
+                existing = cur.fetchone()
+                
+                if existing:
+                    print(f"   ⚠️  {f} ya existe en la base de datos (ID: {existing[0]}) - OMITIDO")
+                    continue
+                
+                cur.execute("INSERT INTO songs (title, artist, mp3_data) VALUES (%s, %s, %s)",
+                            (title, artist, decoded))
             
             conn.commit()
             count += 1
