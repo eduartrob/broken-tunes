@@ -9,14 +9,10 @@ load_dotenv()
 # --- CONFIGURACIÓN ---
 DB_CONFIG = {
     'host': os.getenv('DB_HOST', '127.0.0.1'),
-    'user': os.getenv('DB_USER', 'root'),
-    'password': os.getenv('DB_PASSWORD', 'MyComplexPass_123!'),
-    'database': os.getenv('DB_NAME', 'broken_tunes') # Nos conectamos directo a la base si existe
+    'user': os.getenv('DB_USER', 'eduartrob'),
+    'password': os.getenv('DB_PASSWORD', 'eduartrob'),
+    'database': os.getenv('DB_NAME', 'broken_tunes')
 }
-
-# Validar que las variables críticas existan
-if not DB_CONFIG['user'] or not DB_CONFIG['password']:
-    raise ValueError("ERROR: Configura DB_USER y DB_PASSWORD en .env")
 
 # Validar que las variables críticas existan
 if not DB_CONFIG['user'] or not DB_CONFIG['password']:
@@ -31,8 +27,8 @@ def main():
     try:
         # Primero conectamos sin base de datos para crearla si falta
         conn_init = mysql.connector.connect(
-            host=DB_CONFIG['host'],
-            user=DB_CONFIG['user'],
+            host='127.0.0.1', 
+            user=DB_CONFIG['user'], 
             password=DB_CONFIG['password']
         )
         cur_init = conn_init.cursor()
@@ -52,17 +48,6 @@ def main():
     # 2. CREACIÓN DE TABLAS (Manual para evitar errores de lectura)
     print("2. Creando tablas...")
     try:
-        # Tabla principal de canciones (NECESARIA para las foreign keys)
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS songs (
-                id INT AUTO_INCREMENT PRIMARY KEY,
-                title VARCHAR(200),
-                artist VARCHAR(200),
-                mp3_data LONGBLOB,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        """)
-
         # Tabla para backups
         cur.execute("""
             CREATE TABLE IF NOT EXISTS songs_backup (
@@ -73,8 +58,7 @@ def main():
                 mp3_data LONGBLOB,
                 backup_note TEXT,
                 backed_up_by VARCHAR(100),
-                backed_up_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                FOREIGN KEY (original_song_id) REFERENCES songs(id) ON DELETE SET NULL
+                backed_up_at DATETIME DEFAULT CURRENT_TIMESTAMP
             )
         """)
         
@@ -84,23 +68,10 @@ def main():
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 song_id INT,
                 file_path VARCHAR(255),
-                # quite la columna de mp3 porque ya estaba repetida
-                note TEXT,
-                FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE
+                mp3_data LONGBLOB,
+                note TEXT
             )
         """)
-        
-        # Tabla de usuarios (por si acaso la app la pide)
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS users (
-                id INT AUTO_INCREMENT PRIMARY KEY,
-                username VARCHAR(50),
-                password VARCHAR(50),
-                role VARCHAR(20)
-            )
-        """)
-        # Insertamos usuario admin si no existe
-        cur.execute("INSERT IGNORE INTO users (id, username, password, role) VALUES (1, 'admin', 'admin123', 'admin')")
         
         print("✅ Tablas verificadas.")
         
@@ -123,26 +94,51 @@ def main():
             with open(path, 'rb') as fh:
                 data = fh.read()
             
-            # Decodificar base64 si es necesario
-            decoded = None
-            try:
-                decoded = base64.b64decode(data)
-            except Exception:
-                decoded = data
-            
-            # Determinar si es backup basado en el nombre
+            # Detectar si es backup por el nombre del archivo
             is_backup = 'backup' in f.lower()
             
+            # Detectar si el archivo es Base64 o binario
+            import base64
+            decoded = None
+            is_base64 = False
+            
+            # Verificar si es Base64: debe ser texto ASCII y decodificable
+            try:
+                # Si es Base64, debe ser texto ASCII
+                text_data = data.decode('ascii')
+                # Intentar decodificar
+                decoded = base64.b64decode(text_data)
+                is_base64 = True
+                print(f"   📝 {f} es Base64, decodificado correctamente")
+            except (UnicodeDecodeError, Exception):
+                # No es Base64, es binario directo - RECHAZAR
+                print(f"   ❌ {f} es MP3 binario - RECHAZADO (solo se aceptan archivos Base64)")
+                continue
+            
+            # Validar que se decodificó correctamente
+            if not is_base64 or decoded is None:
+                print(f"   ❌ Error: {f} no pudo ser procesado")
+                continue
             
             if is_backup:
                 q = ("INSERT INTO songs_backup (original_song_id, title, artist, mp3_data, backup_note, backed_up_by, backed_up_at) "
                      "VALUES (%s, %s, %s, %s, %s, %s, NOW())")
                 cur.execute(q, (None, f, 'uploader', decoded, 'uploaded backup file', 'upload_to_db'))
             else:
-                # aqui no guardamos el mp3 duplicado
-                query = "INSERT INTO file_index (song_id, file_path, note) VALUES (%s, %s, %s)"
-                print(f"   [LOG] Ejecutando query optimizado: {query}")
-                cur.execute(query, (None, path, 'uploaded via upload_to_db.py'))
+                # Extraer título y artista del nombre del archivo
+                title = f.replace('.mp3', '').replace('.txt', '').replace('_', ' ')
+                artist = 'Unknown Artist'
+                
+                # Verificar si ya existe una canción con el mismo título y artista
+                cur.execute("SELECT id FROM songs WHERE title = %s AND artist = %s", (title, artist))
+                existing = cur.fetchone()
+                
+                if existing:
+                    print(f"   ⚠️  {f} ya existe en la base de datos (ID: {existing[0]}) - OMITIDO")
+                    continue
+                
+                cur.execute("INSERT INTO songs (title, artist, mp3_data) VALUES (%s, %s, %s)",
+                            (title, artist, decoded))
             
             conn.commit()
             count += 1
