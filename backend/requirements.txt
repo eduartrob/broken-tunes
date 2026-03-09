@@ -1,0 +1,15 @@
+# BROKEN TUNES - Dependencias Python
+# Instalar con: pip install -r requirements.txt
+
+# Web framework
+flask
+python-dotenv
+
+# Base de datos PostgreSQL + ORM + migraciones
+flask-sqlalchemy
+flask-migrate
+psycopg2-binary
+
+# Autenticación
+flask-jwt-extended
+bcrypt
