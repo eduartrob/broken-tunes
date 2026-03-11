@@ -1,0 +1,7 @@
+# BROKEN TUNES - Dependencias Python
+# Instalar con: pip install -r requirements.txt
+
+flask
+psycopg2-binary
+python-dotenv
+gunicorn
