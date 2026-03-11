@@ -1,27 +1,28 @@
 # backend/app/models/userModel.py
-# Modelo: users — CRUD de usuarios (camelCase)
-# Tablas: users
+# Modelo: users — SQLAlchemy (camelCase)
 
-class UserModel:
-    """
-    Operaciones de base de datos para la tabla users.
-    Convención: camelCase para nombres de métodos y variables.
-    """
+from backend.app import db
+from datetime import datetime
 
-    def __init__(self, db):
-        self.db = db
 
-    def createUser(self, name, email, passwordHash):
-        pass  # TODO: implementar
+class User(db.Model):
+    __tablename__ = 'users'
 
-    def getUserByEmail(self, email):
-        pass  # TODO: implementar
+    id           = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    name         = db.Column(db.String(100), nullable=False)
+    email        = db.Column(db.String(255), nullable=False, unique=True)
+    passwordHash = db.Column(db.String(255), nullable=False)
+    resetToken   = db.Column(db.String(255), nullable=True)
+    tokenExpiry  = db.Column(db.DateTime, nullable=True)
+    createdAt    = db.Column(db.DateTime, default=datetime.utcnow)
 
-    def getUserById(self, userId):
-        pass  # TODO: implementar
+    # Relación: un usuario tiene muchas listas
+    lists = db.relationship('ListSong', backref='user', cascade='all, delete-orphan', lazy=True)
 
-    def setResetToken(self, userId, token, expiry):
-        pass  # TODO: implementar
-
-    def resetPassword(self, token, newPasswordHash):
-        pass  # TODO: implementar
+    def toDict(self):
+        return {
+            'id':        self.id,
+            'name':      self.name,
+            'email':     self.email,
+            'createdAt': self.createdAt.isoformat() if self.createdAt else None
+        }
