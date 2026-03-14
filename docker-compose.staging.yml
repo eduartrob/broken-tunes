@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Base de datos: PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: broken_tunes_db_staging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5433:5432" # Expuesto en otro puerto para no chocar con local si corren a la vez
+    volumes:
+      - postgres_data_staging:/var/lib/postgresql/data
+    restart: always
+
+  # Almacenamiento FTP: vsftpd
+  ftp:
+    image: fauria/vsftpd
+    container_name: broken_tunes_ftp_staging
+    environment:
+      FTP_USER: ${FTP_USER}
+      FTP_PASS: ${FTP_PASS}
+      PASV_ADDRESS: 127.0.0.1
+      PASV_MIN_PORT: 21111
+      PASV_MAX_PORT: 21121
+    ports:
+      - "2121:21"
+      - "2120:20"
+      - "21111-21121:21111-21121"
+    volumes:
+      - ftp_data_staging:/home/vsftpd
+    restart: always
+
+  # Backend: Flask
+  flask:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: broken_tunes_backend_staging
+    environment:
+      FLASK_ENV: staging
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      FTP_HOST: ftp
+      FTP_USER: ${FTP_USER}
+      FTP_PASS: ${FTP_PASS}
+      FTP_DIR: ${FTP_DIR}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+    ports:
+      - "${PORT:-5001}:5000"
+    depends_on:
+      - postgres
+      - ftp
+    restart: always
+
+volumes:
+  postgres_data_staging:
+  ftp_data_staging:
