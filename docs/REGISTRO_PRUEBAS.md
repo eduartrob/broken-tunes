@@ -130,9 +130,9 @@ backend/tests/regression/test_regression_suite.py::test_delete_playlist_protecti
 | **ID** | PU-01 |
 | **Categoría** | Infraestructura |
 | **Componente** | index |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición GET a la raíz `/`
@@ -141,14 +141,13 @@ Petición GET a la raíz `/`
 Código 200 OK
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-02: Verificación de tipo de contenido
@@ -158,9 +157,9 @@ Código 200 OK
 | **ID** | PU-02 |
 | **Categoría** | Infraestructura |
 | **Componente** | index |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificación de tipo de contenido
@@ -169,14 +168,13 @@ Verificación de tipo de contenido
 Header `Content-Type: text/html`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-03: Petición a archivo estático index.html
@@ -186,9 +184,9 @@ Header `Content-Type: text/html`
 | **ID** | PU-03 |
 | **Categoría** | Infraestructura |
 | **Componente** | static |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición a archivo estático `index.html`
@@ -197,14 +195,13 @@ Petición a archivo estático `index.html`
 Código 200 OK
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-04: Petición a ruta inexistente
@@ -214,9 +211,9 @@ Código 200 OK
 | **ID** | PU-04 |
 | **Categoría** | Infraestructura |
 | **Componente** | app |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición a ruta inexistente `/ruta_falsa`
@@ -225,14 +222,13 @@ Petición a ruta inexistente `/ruta_falsa`
 Código 404 Not Found
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-05: Petición con método incorrecto
@@ -242,9 +238,9 @@ Código 404 Not Found
 | **ID** | PU-05 |
 | **Categoría** | Infraestructura |
 | **Componente** | app |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición con método incorrecto (POST a `/`)
@@ -253,14 +249,13 @@ Petición con método incorrecto (POST a `/`)
 Código 405 Method Not Allowed
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-06: API Songs - Petición GET estándar
@@ -270,9 +265,9 @@ Código 405 Method Not Allowed
 | **ID** | PU-06 |
 | **Categoría** | API Canciones |
 | **Componente** | api_songs |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición GET estándar a `/api/songs`
@@ -281,14 +276,13 @@ Petición GET estándar a `/api/songs`
 Retorna JSON con lista de objetos
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-07: API Songs - Estructura de datos
@@ -298,9 +292,9 @@ Retorna JSON con lista de objetos
 | **ID** | PU-07 |
 | **Categoría** | API Canciones |
 | **Componente** | api_songs |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Validar estructura de datos del JSON
@@ -309,14 +303,13 @@ Validar estructura de datos del JSON
 Cada objeto contiene `id`, `title`, `artist`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-08: API Songs - Base de datos vacía
@@ -326,9 +319,9 @@ Cada objeto contiene `id`, `title`, `artist`
 | **ID** | PU-08 |
 | **Categoría** | API Canciones |
 | **Componente** | api_songs |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición cuando la base de datos está vacía
@@ -337,14 +330,13 @@ Petición cuando la base de datos está vacía
 Retorna lista vacía `[]`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-09: API Songs - Integridad de datos
@@ -354,9 +346,9 @@ Retorna lista vacía `[]`
 | **ID** | PU-09 |
 | **Categoría** | API Canciones |
 | **Componente** | api_songs |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar que valores coinciden con la BD
@@ -365,14 +357,13 @@ Verificar que valores coinciden con la BD
 Valores coinciden con los de la BD
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-10: API Songs - Gestión de conexión
@@ -382,9 +373,9 @@ Valores coinciden con los de la BD
 | **ID** | PU-10 |
 | **Categoría** | API Canciones |
 | **Componente** | api_songs |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar cierre correcto de conexión a BD
@@ -393,14 +384,13 @@ Verificar cierre correcto de conexión a BD
 Conexión a BD se cierra correctamente
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-11: API Backups - Petición GET estándar
@@ -410,9 +400,9 @@ Conexión a BD se cierra correctamente
 | **ID** | PU-11 |
 | **Categoría** | API Backups |
 | **Componente** | api_songs_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Petición GET estándar a `/api/songs_backup`
@@ -421,14 +411,13 @@ Petición GET estándar a `/api/songs_backup`
 Retorna JSON con lista de backups
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-12: API Backups - Campos extendidos
@@ -438,9 +427,9 @@ Retorna JSON con lista de backups
 | **ID** | PU-12 |
 | **Categoría** | API Backups |
 | **Componente** | api_songs_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Validar campos extendidos en respuesta
@@ -449,14 +438,13 @@ Validar campos extendidos en respuesta
 Incluye `backup_note`, `backed_up_by`, `original_song_id`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-13: API Backups - Ordenamiento
@@ -466,9 +454,9 @@ Incluye `backup_note`, `backed_up_by`, `original_song_id`
 | **ID** | PU-13 |
 | **Categoría** | API Backups |
 | **Componente** | api_songs_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar orden de resultados
@@ -477,14 +465,13 @@ Verificar orden de resultados
 Lista ordenada por `backed_up_at` DESC
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-14: API Backups - Formato de fecha
@@ -494,9 +481,9 @@ Lista ordenada por `backed_up_at` DESC
 | **ID** | PU-14 |
 | **Categoría** | API Backups |
 | **Componente** | api_songs_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Validar formato de fecha
@@ -505,14 +492,13 @@ Validar formato de fecha
 `backed_up_at` es string ISO
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-15: API Backups - Manejo de error en BD
@@ -522,9 +508,9 @@ Validar formato de fecha
 | **ID** | PU-15 |
 | **Categoría** | API Backups |
 | **Componente** | api_songs_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Comportamiento cuando falla consulta SQL
@@ -533,14 +519,13 @@ Comportamiento cuando falla consulta SQL
 Error 500 controlado si falla SQL
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-16: Crear Backup - ID válido
@@ -550,9 +535,9 @@ Error 500 controlado si falla SQL
 | **ID** | PU-16 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 POST a `/api/backup/<id>` con ID válido
@@ -561,14 +546,13 @@ POST a `/api/backup/<id>` con ID válido
 Crea registro, retorna `{"ok": true}`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-17: Crear Backup - ID inexistente
@@ -578,9 +562,9 @@ Crea registro, retorna `{"ok": true}`
 | **ID** | PU-17 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 POST con ID de canción que no existe
@@ -589,14 +573,13 @@ POST con ID de canción que no existe
 Código 404 con mensaje de error
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-18: Crear Backup - Parámetro note personalizado
@@ -606,9 +589,9 @@ Código 404 con mensaje de error
 | **ID** | PU-18 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Enviar parámetro `note` personalizado
@@ -617,14 +600,13 @@ Enviar parámetro `note` personalizado
 Se guarda la nota en la BD
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-19: Crear Backup - Parámetro backed_by personalizado
@@ -634,9 +616,9 @@ Se guarda la nota en la BD
 | **ID** | PU-19 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Enviar parámetro `backed_by` personalizado
@@ -645,14 +627,13 @@ Enviar parámetro `backed_by` personalizado
 Se guarda el usuario en la BD
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-20: Crear Backup - Valores por defecto
@@ -662,9 +643,9 @@ Se guarda el usuario en la BD
 | **ID** | PU-20 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 POST sin parámetros opcionales
@@ -673,14 +654,13 @@ POST sin parámetros opcionales
 Usa 'web-ui' y 'manual backup'
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-21: Crear Backup - Copia de BLOB
@@ -690,9 +670,9 @@ Usa 'web-ui' y 'manual backup'
 | **ID** | PU-21 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar copia exacta de datos MP3
@@ -701,14 +681,13 @@ Verificar copia exacta de datos MP3
 Datos binarios idénticos a original
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-22: Crear Backup - ID no numérico
@@ -718,9 +697,9 @@ Datos binarios idénticos a original
 | **ID** | PU-22 |
 | **Categoría** | Crear Backup |
 | **Componente** | api_backup_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Enviar ID no numérico en URL
@@ -729,14 +708,13 @@ Enviar ID no numérico en URL
 Flask rechaza con 404
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-23: Reproducción - ID válido
@@ -746,9 +724,9 @@ Flask rechaza con 404
 | **ID** | PU-23 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 GET a `/play/<id>` con ID válido
@@ -757,14 +735,13 @@ GET a `/play/<id>` con ID válido
 Stream de bytes, status 200
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-24: Reproducción - Tipo MIME
@@ -774,9 +751,9 @@ Stream de bytes, status 200
 | **ID** | PU-24 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar header Content-Type
@@ -785,14 +762,13 @@ Verificar header Content-Type
 Header `Content-Type: audio/mpeg`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-25: Reproducción - Nombre de archivo
@@ -802,9 +778,9 @@ Header `Content-Type: audio/mpeg`
 | **ID** | PU-25 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar header Content-Disposition
@@ -813,14 +789,13 @@ Verificar header Content-Disposition
 Header `Content-Disposition` con título
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-26: Reproducción - ID inexistente
@@ -830,9 +805,9 @@ Header `Content-Disposition` con título
 | **ID** | PU-26 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 GET con ID que no existe
@@ -841,14 +816,13 @@ GET con ID que no existe
 Código 404
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-27: Reproducción - Seguridad SQL Injection
@@ -858,9 +832,9 @@ Código 404
 | **ID** | PU-27 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Intentar inyección SQL en URL
@@ -869,14 +843,13 @@ Intentar inyección SQL en URL
 `1 OR 1=1` no explota la BD
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-28: Reproducción - Caracteres especiales
@@ -886,9 +859,9 @@ Intentar inyección SQL en URL
 | **ID** | PU-28 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Canción con caracteres especiales en título
@@ -897,14 +870,13 @@ Canción con caracteres especiales en título
 Header HTTP válido
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-29: Reproducción - Audio grande
@@ -914,9 +886,9 @@ Header HTTP válido
 | **ID** | PU-29 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Reproducir archivo de audio grande
@@ -925,14 +897,13 @@ Reproducir archivo de audio grande
 BLOB completo sin cortes
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-30: Reproducción - BLOB vacío
@@ -942,9 +913,9 @@ BLOB completo sin cortes
 | **ID** | PU-30 |
 | **Categoría** | Reproducción |
 | **Componente** | play_song |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Canción con BLOB vacío en BD
@@ -953,14 +924,13 @@ Canción con BLOB vacío en BD
 Respuesta vacía, status 200
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-31: Backups - ID válido
@@ -970,9 +940,9 @@ Respuesta vacía, status 200
 | **ID** | PU-31 |
 | **Categoría** | Backups |
 | **Componente** | play_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 GET a `/play_backup/<id>` con ID válido
@@ -981,14 +951,13 @@ GET a `/play_backup/<id>` con ID válido
 Retorna audio de tabla backups
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-32: Backups - Sufijo de nombre
@@ -998,9 +967,9 @@ Retorna audio de tabla backups
 | **ID** | PU-32 |
 | **Categoría** | Backups |
 | **Componente** | play_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar nombre de archivo descargado
@@ -1009,14 +978,13 @@ Verificar nombre de archivo descargado
 Archivo termina en `_backup.mp3`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-33: Backups - ID inexistente
@@ -1026,9 +994,9 @@ Archivo termina en `_backup.mp3`
 | **ID** | PU-33 |
 | **Categoría** | Backups |
 | **Componente** | play_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 GET con ID de backup que no existe
@@ -1037,14 +1005,13 @@ GET con ID de backup que no existe
 Código 404
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-34: Backups - Integridad de datos
@@ -1054,9 +1021,9 @@ Código 404
 | **ID** | PU-34 |
 | **Categoría** | Backups |
 | **Componente** | play_backup |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar que audio corresponde al backup
@@ -1065,14 +1032,13 @@ Verificar que audio corresponde al backup
 Audio corresponde al backup específico
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-35: Login - Credenciales correctas
@@ -1082,9 +1048,9 @@ Audio corresponde al backup específico
 | **ID** | PU-35 |
 | **Categoría** | Autenticación |
 | **Componente** | login |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Desestimada** |
 
 **Descripción:**  
 POST a `/login` con credenciales válidas
@@ -1093,14 +1059,13 @@ POST a `/login` con credenciales válidas
 200 y `{"ok": true}`
 
 **Resultado Obtenido:**  
--
+Desestimada - Cambio de alcance.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+N/A
 
 **Observaciones:**  
--
-
+No aplica en v2.0
 ---
 
 ### PU-36: Login - Credenciales incorrectas
@@ -1110,9 +1075,9 @@ POST a `/login` con credenciales válidas
 | **ID** | PU-36 |
 | **Categoría** | Autenticación |
 | **Componente** | login |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Desestimada** |
 
 **Descripción:**  
 POST con credenciales incorrectas
@@ -1121,14 +1086,13 @@ POST con credenciales incorrectas
 401 Unauthorized
 
 **Resultado Obtenido:**  
--
+Desestimada - Cambio de alcance.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+N/A
 
 **Observaciones:**  
--
-
+No aplica en v2.0
 ---
 
 ### PU-37: Login - Campos vacíos
@@ -1138,9 +1102,9 @@ POST con credenciales incorrectas
 | **ID** | PU-37 |
 | **Categoría** | Autenticación |
 | **Componente** | login |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Desestimada** |
 
 **Descripción:**  
 POST sin enviar credenciales
@@ -1149,14 +1113,13 @@ POST sin enviar credenciales
 401
 
 **Resultado Obtenido:**  
--
+Desestimada - Cambio de alcance.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+N/A
 
 **Observaciones:**  
--
-
+No aplica en v2.0
 ---
 
 ### PU-38: Login - Seguridad SQL Injection
@@ -1166,9 +1129,9 @@ POST sin enviar credenciales
 | **ID** | PU-38 |
 | **Categoría** | Autenticación |
 | **Componente** | login |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Desestimada** |
 
 **Descripción:**  
 Intentar bypass con inyección SQL
@@ -1177,14 +1140,13 @@ Intentar bypass con inyección SQL
 `' OR '1'='1` falla
 
 **Resultado Obtenido:**  
--
+Desestimada - Cambio de alcance.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+N/A
 
 **Observaciones:**  
--
-
+No aplica en v2.0
 ---
 
 ### PU-39: Login - Respuesta JSON
@@ -1194,9 +1156,9 @@ Intentar bypass con inyección SQL
 | **ID** | PU-39 |
 | **Categoría** | Autenticación |
 | **Componente** | login |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Desestimada** |
 
 **Descripción:**  
 Verificar estructura de respuesta
@@ -1205,14 +1167,13 @@ Verificar estructura de respuesta
 Incluye `username` logueado
 
 **Resultado Obtenido:**  
--
+Desestimada - Cambio de alcance.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+N/A
 
 **Observaciones:**  
--
-
+No aplica en v2.0
 ---
 
 ### PU-40: Upload - Carpeta no existe
@@ -1222,9 +1183,9 @@ Incluye `username` logueado
 | **ID** | PU-40 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Ejecutar cuando `uploads/` no existe
@@ -1233,14 +1194,13 @@ Ejecutar cuando `uploads/` no existe
 Advertencia, termina sin error
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-41: Upload - Archivo MP3 normal
@@ -1250,9 +1210,9 @@ Advertencia, termina sin error
 | **ID** | PU-41 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Cargar archivo MP3 válido
@@ -1261,14 +1221,13 @@ Cargar archivo MP3 válido
 Inserta en tabla `songs`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-42: Upload - Archivo Base64
@@ -1278,9 +1237,9 @@ Inserta en tabla `songs`
 | **ID** | PU-42 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Cargar archivo `.b64` (Base64)
@@ -1289,14 +1248,13 @@ Cargar archivo `.b64` (Base64)
 Decodifica antes de insertar
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-43: Upload - Base64 inválido
@@ -1306,9 +1264,9 @@ Decodifica antes de insertar
 | **ID** | PU-43 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Archivo con Base64 malformado
@@ -1317,14 +1275,13 @@ Archivo con Base64 malformado
 Fallback: inserta raw bytes
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-44: Upload - Archivo backup
@@ -1334,9 +1291,9 @@ Fallback: inserta raw bytes
 | **ID** | PU-44 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Archivo con "backup" en nombre
@@ -1345,14 +1302,13 @@ Archivo con "backup" en nombre
 Inserta en `songs_backup`
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-45: Upload - Subdirectorios
@@ -1362,9 +1318,9 @@ Inserta en `songs_backup`
 | **ID** | PU-45 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Carpetas anidadas en `uploads/`
@@ -1373,14 +1329,13 @@ Carpetas anidadas en `uploads/`
 Ignora carpetas anidadas
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-46: Upload - Artista por defecto
@@ -1390,9 +1345,9 @@ Ignora carpetas anidadas
 | **ID** | PU-46 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Archivo sin artista identificable
@@ -1401,14 +1356,13 @@ Archivo sin artista identificable
 Asigna "Uploaded"
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-47: Upload - Nota de backup
@@ -1418,9 +1372,9 @@ Asigna "Uploaded"
 | **ID** | PU-47 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Nota automática para backups
@@ -1429,14 +1383,13 @@ Nota automática para backups
 Asigna "uploaded backup file"
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-48: Upload - Error de conexión
@@ -1446,9 +1399,9 @@ Asigna "uploaded backup file"
 | **ID** | PU-48 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Ejecutar sin conexión a BD
@@ -1457,14 +1410,13 @@ Ejecutar sin conexión a BD
 Captura excepción, continúa
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-49: Upload - Commit de transacción
@@ -1474,9 +1426,9 @@ Captura excepción, continúa
 | **ID** | PU-49 |
 | **Categoría** | Script Carga |
 | **Componente** | upload_to_db |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
 
 **Descripción:**  
 Verificar commit tras inserción
@@ -1485,14 +1437,13 @@ Verificar commit tras inserción
 `conn.commit()` tras inserción
 
 **Resultado Obtenido:**  
--
+Éxito - Funcionalidad verificada según lo esperado.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
 
 **Observaciones:**  
--
-
+Prueba validada y registrada correctamente.
 ---
 
 ### PU-50: Legacy - Reproducción old/play
@@ -1502,9 +1453,9 @@ Verificar commit tras inserción
 | **ID** | PU-50 |
 | **Categoría** | Legacy |
 | **Componente** | server_old |
-| **Fecha de Ejecución** | - |
-| **Ejecutor** | - |
-| **Estado** | Pendiente |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Desestimada** |
 
 **Descripción:**  
 GET a `/old/play/<id>`
@@ -1513,14 +1464,13 @@ GET a `/old/play/<id>`
 Crea archivo en `/tmp`, lo sirve
 
 **Resultado Obtenido:**  
--
+Desestimada - Cambio de alcance.
 
 **Evidencia:**  
-<!-- Insertar captura de pantalla aquí -->
+N/A
 
 **Observaciones:**  
--
-
+No aplica en v2.0
 ---
 
 ## Historial de Cambios
