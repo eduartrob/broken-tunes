@@ -13,4 +13,5 @@ flask-migrate
 
 # Autenticación
 flask-jwt-extended
+flask-bcrypt
 bcrypt

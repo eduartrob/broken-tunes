@@ -4,7 +4,6 @@
 from backend.app import db
 from datetime import datetime
 
-
 class ListSong(db.Model):
     """Lista de canciones perteneciente a un usuario."""
     __tablename__ = 'listSong'
@@ -26,6 +25,14 @@ class ListSong(db.Model):
             'isDefault': self.isDefault,
             'createdAt': self.createdAt.isoformat() if self.createdAt else None
         }
+
+    @staticmethod
+    def createDefaultLists(userId):
+        list1 = ListSong(userId=userId, name="Todas las canciones", isDefault=True)
+        list2 = ListSong(userId=userId, name="Favoritas", isDefault=True)
+        db.session.add(list1)
+        db.session.add(list2)
+        db.session.commit()
 
 
 class ListSongDetail(db.Model):

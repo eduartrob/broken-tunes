@@ -8,6 +8,7 @@ load_dotenv()
 
 class Config:
     SECRET_KEY = os.getenv('FLASK_SECRET_KEY', 'change-me')
+    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', SECRET_KEY)
 
     POSTGRES_HOST     = os.getenv('POSTGRES_HOST', 'postgres')
     POSTGRES_USER     = os.getenv('POSTGRES_USER')
@@ -25,9 +26,7 @@ class Config:
     FTP_PASS    = os.getenv('FTP_PASS', 'ftppass')
     FTP_DIR     = os.getenv('FTP_DIR', '/songs')
 
-    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'jwt-change-me')
-
-    # CORS: orígenes permitidos (separados por coma). En PROD/STAGING definir en .env
+    # CORS: orígenes permitidos (separados por coma)
     _origins = os.getenv('CORS_ORIGINS', 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173')
     CORS_ORIGINS = [x.strip() for x in _origins.split(',') if x.strip()]
 
