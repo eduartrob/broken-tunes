@@ -1,0 +1,58 @@
+/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   BROKEN TUNES - GLOBAL STYLES
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Segoe+UI&display=swap');
+
+:root {
+  /* Paleta de colores base extraída del legacy */
+  --bg: #121212;
+  --bg-gradient: linear-gradient(180deg, #0f0f0f 0%, #151515 100%);
+  --panel: #181818;
+  --muted: #b3b3b3;
+  --accent: #1db954; /* Verde Broken Tunes */
+  --accent-hover: #1ed760;
+  --card: #202020;
+  
+  /* Utilidades visuales */
+  --glass: rgba(255, 255, 255, 0.04);
+  --border-subtle: rgba(255, 255, 255, 0.03);
+  --radius: 12px;
+  --gap: 14px;
+}
+
+/* Reset y base */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tipografía global para títulos pesados (Landing) */
+h1, h2, h3, h4 {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Scrollbar personalizado para darle look de escritorio */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
