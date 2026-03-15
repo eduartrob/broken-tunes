@@ -1,7 +1,5 @@
 version: '3.8'
-
 services:
-  # Base de datos: PostgreSQL
   postgres:
     image: postgres:15-alpine
     container_name: broken_tunes_db_prod
@@ -10,32 +8,41 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - postgres_data_prod:/var/lib/postgresql/data
+    - postgres_data_prod:/var/lib/postgresql/data
     restart: always
-    # No exponer puertos DB al host en prod por seguridad
     expose:
-      - "5432"
-
-  # Almacenamiento FTP: vsftpd
+    - '5432'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER:-eduartrob} -d ${POSTGRES_DB:-broken_tunes}
+      interval: 10s
+      timeout: 5s
+      retries: 5
   ftp:
     image: fauria/vsftpd
     container_name: broken_tunes_ftp_prod
     environment:
       FTP_USER: ${FTP_USER}
       FTP_PASS: ${FTP_PASS}
-      PASV_ADDRESS: ${PUBLIC_IP} # Reemplazar en .env por IP real en prod
+      PASV_ADDRESS: ${PUBLIC_IP}
       PASV_MIN_PORT: 21100
       PASV_MAX_PORT: 21110
     ports:
-      - "21:21"
-      - "21100-21110:21100-21110"
+    - '21:21'
+    - 21100-21110:21100-21110
     volumes:
-      - ftp_data_prod:/home/vsftpd
+    - ftp_data_prod:/home/vsftpd
     restart: always
-
-  # Backend: Flask
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - nc -z localhost 21 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 3
   flask:
-    build: 
+    build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: broken_tunes_backend_prod
@@ -51,29 +58,33 @@ services:
       FTP_DIR: ${FTP_DIR}
       FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
     expose:
-      - "5000" # Expuesto solo a nginx, no al host
+    - '5000'
     depends_on:
-      - postgres
-      - ftp
+    - postgres
+    - ftp
     restart: always
-
-  # Proxy Inverso: Nginx
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:5000/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
   nginx:
     image: nginx:alpine
     container_name: broken_tunes_proxy_prod
     ports:
-      - "80:80"
-      - "443:443"
+    - 80:80
+    - 443:443
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      # Montar certificados ssl si existieran
-      # - ./certbot/www:/var/www/certbot
-      # - ./certbot/conf:/etc/letsencrypt
+    - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    - ./nginx/conf.d:/etc/nginx/conf.d:ro
     depends_on:
-      - flask
+    - flask
     restart: always
-
 volumes:
-  postgres_data_prod:
-  ftp_data_prod:
+  postgres_data_prod: null
+  ftp_data_prod: null

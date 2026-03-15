@@ -51,6 +51,13 @@ Cómo cambiar la versión en el changelog:
 ### [Unreleased] - En desarrollo
 
 > **📝 INSTRUCCIONES PARA EL EQUIPO:**
+
+#### Implementar Healthchecks para Contenedores Docker
+- **Tipo:** Mejora
+- **Detalle:** Se añadieron bloques `healthcheck` a los servicios de Flask, Postgres y FTP en todos los archivos `docker-compose*.yml` (`pg_isready` para DB, `nc` para FTP y `curl /api/health` para Flask) asegurando mayor fiabilidad y que no fallen en cascada.
+- **Archivos tocados:** `docker-compose.yml`, `docker-compose.staging.yml`, `docker-compose.prod.yml`, `backend/docker-compose.yml`
+- **Autor:** eduartrob
+- **Issue:** N/A
 > Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
 > Cuando hagamos release, esta sección se convertirá en la próxima versión y actualizaremos `VERSION`.
 

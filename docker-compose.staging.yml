@@ -1,7 +1,5 @@
 version: '3.8'
-
 services:
-  # Base de datos: PostgreSQL
   postgres:
     image: postgres:15-alpine
     container_name: broken_tunes_db_staging
@@ -10,12 +8,17 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5433:5432" # Expuesto en otro puerto para no chocar con local si corren a la vez
+    - 5433:5432
     volumes:
-      - postgres_data_staging:/var/lib/postgresql/data
+    - postgres_data_staging:/var/lib/postgresql/data
     restart: always
-
-  # Almacenamiento FTP: vsftpd
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER:-eduartrob} -d ${POSTGRES_DB:-broken_tunes}
+      interval: 10s
+      timeout: 5s
+      retries: 5
   ftp:
     image: fauria/vsftpd
     container_name: broken_tunes_ftp_staging
@@ -26,16 +29,21 @@ services:
       PASV_MIN_PORT: 21111
       PASV_MAX_PORT: 21121
     ports:
-      - "2121:21"
-      - "2120:20"
-      - "21111-21121:21111-21121"
+    - '2121:21'
+    - '2120:20'
+    - 21111-21121:21111-21121
     volumes:
-      - ftp_data_staging:/home/vsftpd
+    - ftp_data_staging:/home/vsftpd
     restart: always
-
-  # Backend: Flask
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - nc -z localhost 21 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 3
   flask:
-    build: 
+    build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: broken_tunes_backend_staging
@@ -51,12 +59,21 @@ services:
       FTP_DIR: ${FTP_DIR}
       FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
     ports:
-      - "${PORT:-5001}:5000"
+    - ${PORT:-5001}:5000
     depends_on:
-      - postgres
-      - ftp
+    - postgres
+    - ftp
     restart: always
-
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:5000/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
 volumes:
-  postgres_data_staging:
-  ftp_data_staging:
+  postgres_data_staging: null
+  ftp_data_staging: null
