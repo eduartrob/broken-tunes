@@ -52,6 +52,14 @@ Cómo cambiar la versión en el changelog:
 
 > **📝 INSTRUCCIONES PARA EL EQUIPO:**
 
+#### Task #50 - Pruebas Unitarias/Integración de Sistema FTP
+- **Tipo:** Agregado
+- **Detalle:** Implementación de una suite de 10 pruebas unitarias para `FtpService` utilizando `pytest` y mocks de `ftplib`. Se validaron flujos de conexión, creación de directorios recursivos, subida de bytes y file-likes, borrado resiliente y descarga de archivos.
+- **Archivos tocados:** `backend/tests/ftp/test_ftp_service.py`, `backend/tests/ftp/__init__.py`
+- **Autor:** eduartrob
+- **Issue:** #50
+
+
 #### Task #49 - Framework de Pruebas de Regresión Integradas
 - **Tipo:** Agregado
 - **Detalle:** Desarrollo del armazón base para pruebas de regresión automáticas en el backend usando Pytest y SQLite en memoria (`sqlite:///:memory:`). Creación de fixtures globales en `conftest.py` y mitigación de problemas de ruta de paquetes para garantizar la integridad de la base MVC y del comportamiento de listado de canciones.
@@ -182,6 +190,20 @@ Cómo cambiar la versión en el changelog:
 - **Archivos tocados:** Verificación de `index.html`, `app.py`
 - **Autor:** palomeque
 - **Issue:** #8
+
+#### Task #09 - [x] Crear ticket de seguimiento con plan de mitigación
+**Acciones ya realizadas:** Sí
+**Impacto estimado:** Prevención de archivos huérfanos y saturación de E/S.
+**Persona o equipo responsable sugerido:** @eduartrob
+**Estimación de esfuerzo:** 1.5h
+**Pasos siguientes recomendados:** Integrar con el suite de regresión general.
+
+#### Task #50 - Pruebas Unitarias/Integración de Sistema FTP
+- **Tipo:** Agregado
+- **Detalle:** Implementación de una suite de 10 pruebas unitarias para `FtpService` utilizando `pytest` y mocks de `ftplib`. Se validaron flujos de conexión, creación de directorios recursivos, subida de bytes y file-likes, borrado resiliente y descarga de archivos.
+- **Archivos tocados:** `backend/tests/ftp/test_ftp_service.py`, `backend/tests/ftp/__init__.py`
+- **Autor:** eduartrob
+- **Issue:** #50
 
 #### Task #09 - Falta de debug claro
 - **Tipo:** Arreglado
