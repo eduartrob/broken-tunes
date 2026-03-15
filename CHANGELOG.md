@@ -75,6 +75,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #65
 
+#### Task #69 - Suite de Pruebas de Regresión Integradas
+- **Tipo:** Agregado / Refactorizado
+- **Detalle:** Desarrollo de 10 pruebas de regresión con Pytest cubriendo flujos de Autenticación, Usuarios y Listas de Reproducción (N:M). Refactorización del AuthController para mejorar la integración con SQLAlchemy y manejo de errores de concurrencia/duplicados.
+- **Archivos tocados:** `backend/tests/regression/test_regression_suite.py`, `backend/app/controllers/authController.py`, `CHANGELOG.md`
+- **Autor:** sujey
+- **Issue:** #69
+
 #### Configurar entornos Docker (Dev, Staging, Prod)
 - **Tipo:** Agregado
 - **Detalle:** Docker Compose con 3 entornos (dev, staging, prod): Flask, PostgreSQL y vsftpd. Archivos docker-compose.yml, docker-compose.staging.yml, docker-compose.prod.yml y .env.example.
