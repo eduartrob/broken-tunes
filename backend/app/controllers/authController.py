@@ -13,29 +13,32 @@ class AuthController:
         self.bcrypt = bcrypt
 
     def register(self, name, email, password):
-        # Hashear password
-        pwHash = self.bcrypt.generate_password_hash(password).decode('utf-8')
-        
-        # Crear usuario
-        userId = self.userModel.createUser(name, email, pwHash)
-        
-        # Crear listas default
-        if userId:
-            self.listSongModel.createDefaultLists(userId)
-            return {"message": "Usuario registrado exitosamente", "userId": userId}, 201
+        try:
+            # Crear usuario
+            user = self.userModel.createUser(name, email, password)
+            
+            # Crear listas default
+            if user:
+                self.listSongModel.createDefaultLists(user.id)
+                return {"message": "Usuario registrado exitosamente", "userId": user.id}, 201
+        except Exception as e:
+            # Manejar error de correo duplicado
+            if "UNIQUE constraint failed: users.email" in str(e) or "duplicate key value violates unique constraint" in str(e):
+                return {"error": "El correo ya está registrado"}, 400
+            return {"error": str(e)}, 400
         
         return {"error": "No se pudo crear el usuario"}, 400
 
     def login(self, email, password):
         user = self.userModel.getUserByEmail(email)
         
-        if user and self.bcrypt.check_password_hash(user[3], password): # user[3] is password_hash
+        if user and user.checkPassword(password):
             from flask_jwt_extended import create_access_token
-            token = create_access_token(identity=str(user[0])) # user[0] is id
+            token = create_access_token(identity=str(user.id))
             return {
                 "message": "Login exitoso",
                 "token": token,
-                "user": {"id": user[0], "name": user[1], "email": user[2]}
+                "user": {"id": user.id, "name": user.name, "email": user.email}
             }, 200
             
         return {"error": "Credenciales inválidas"}, 401
@@ -47,7 +50,7 @@ class AuthController:
         user = self.userModel.getUserById(userId)
         if user:
             return {
-                "user": {"id": user[0], "name": user[1], "email": user[2]}
+                "user": {"id": user.id, "name": user.name, "email": user.email}
             }, 200
         return {"error": "Usuario no encontrado"}, 404
 
