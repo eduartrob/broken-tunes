@@ -18,7 +18,7 @@ md_to_docx.py
 convert.py
 
 # Uploads
-uploads/
+uploads/*.mp3
 
 # Logs
 *.log

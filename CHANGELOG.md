@@ -63,6 +63,94 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** eduartrob
 - **Issue:** #42
 
+#### Task #43 - Limpiar el backend de los archivos obsoletos
+- **Tipo:** Eliminado
+- **Detalle:** Reorganización del proyecto para eliminar archivos legacy y obsoletos del sistema anterior radicados en la raíz. Se eliminaron `app.py`, `server_old.py`, `upload_to_db.py` e `index.html`. Limpieza de directorios temporales y verificación de reglas de exclusión en `.gitignore` para mantener el orden y la limpieza del repositorio.
+- **Archivos tocados:** `app.py`, `server_old.py`, `upload_to_db.py`, `index.html`, `.gitignore`
+- **Autor:** sujey
+- **Issue:** #43
+
+#### Task #44 - Crear modelos camelCase para songs y backups
+- **Tipo:** Agregado
+- **Detalle:** Creación de modelos de datos (`songModel.py` y `backupModel.py`) bajo la convención camelCase. Implementación de métodos CRUD para la gestión de canciones (`getSongs`, `getSongById`, `createSong`, `deleteSong`) y un sistema de respaldos (`createBackup`, `restoreBackup`, `deleteBackup`) para asegurar la integridad de la información.
+- **Archivos tocados:** `backend/app/models/songModel.py`, `backend/app/models/backupModel.py`, `backend/app/models/__init__.py`
+- **Autor:** sujey
+- **Issue:** #44
+
+#### Task #64 - Controladores y Rutas de Autenticación (Auth)
+- **Tipo:** Agregado
+- **Detalle:** Implementación de la capa lógica de autenticación mediante el desarrollo de controladores y rutas protegidas con JWT y cifrado bcrypt. Inclusión de hashing de contraseñas, generación de tokens JWT, y creación automática de listas "Todas las canciones" y "Favoritas" al registrarse satisfactoriamente. Configuración de variables de entorno para seguridad de tokens.
+- **Archivos tocados:** `backend/requirements.txt`, `backend/config.py`, `backend/app/models/userModel.py`, `backend/app/models/listSongModel.py`, `backend/app/controllers/authController.py`, `backend/app/routes/authRoutes.py`, `backend/app/__init__.py`
+- **Autor:** sujey
+- **Issue:** #64
+
+#### Task #45 - Configurar Docker con 3 entornos
+- **Tipo:** Agregado
+- **Detalle:** Creación de configuración multi-entorno (dev, staging, prod) mediante archivos `docker-compose.yml`, `docker-compose.staging.yml` y `docker-compose.prod.yml`. Implementación de nuevo stack tecnológico: Backend Flask, Base de Datos PostgreSQL (reemplazando MySQL), almacenamiento FTP (vsftpd) y Nginx como proxy inverso para producción. Actualización de `.env.example` con variables de entorno específicas para DB, FTP y Flask.
+- **Archivos tocados:** `docker-compose.yml`, `docker-compose.staging.yml`, `docker-compose.prod.yml`, `.env.example`, `backend/config.py`
+- **Autor:** sujey
+- **Issue:** #45
+
+#### Task #06 - Sistema de versionado semántico
+- **Tipo:** Agregado
+- **Detalle:** Implementación de sistema de versionado semántico (SemVer). Creación de archivo `requirements.txt` con dependencias Python. Creación de archivo `VERSION` con versión actual. Nuevo endpoint `GET /api/version` para consultar versión. Documentación de versionado en README.
+- **Archivos tocados:** `requirements.txt`, `VERSION`, `app.py`, `CHANGELOG.md`, `README.md`
+- **Autor:** palomeque
+- **Issue:** #6
+
+#### Task #07 - Credenciales vulnerables
+- **Tipo:** Arreglado
+- **Detalle:** Remediación de credenciales hardcodeadas expuestas públicamente. Eliminación de contraseñas en texto plano del código fuente. Creación de `.gitignore` para prevenir commits de archivos sensibles. Creación de `.env.example` para documentar variables de entorno requeridas. Actualización de login en frontend para validar contra servidor en lugar de JavaScript local.
+- **Archivos tocados:** `.env`, `index.html`, `backup_db.sql`, `.gitignore`, `.env.example`
+- **Autor:** sujey
+- **Issue:** #07
+
+#### Task #23 - Documentación de entorno virtual
+- **Tipo:** Agregado
+- **Detalle:** Actualización del README con instrucciones para crear y activar entorno virtual (venv). Documentación del error "externally-managed-environment" en sistemas Linux modernos. Añadir dependencia `dotenv` al requirements.txt. Resolución de conflictos de merge con dev.
+- **Archivos tocados:** `README.md`, `requirements.txt`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #23
+
+
+#### Task #08 - Inconsistencia API/Frontend en login
+- **Tipo:** Verificado
+- **Detalle:** Se verificó que el issue "Login del frontend no usa el backend real" ya fue corregido. La función `doLogin()` en index.html ahora llama a `/login` via fetch y el backend retorna `role` correctamente. El login funciona con las credenciales definidas en `.env`.
+- **Archivos tocados:** Verificación de `index.html`, `app.py`
+- **Autor:** palomeque
+- **Issue:** #8
+
+#### Task #09 - Falta de debug claro
+- **Tipo:** Arreglado
+- **Detalle:** Verificación de que el modo debug está controlado por variable de entorno (`FLASK_DEBUG`). El debug está deshabilitado por defecto (`False`) para prevenir exposición de stack traces y ejecución de código en producción. Configuración segura aplicada en `app.py`.
+- **Archivos tocados:** `app.py`, `.env`
+- **Autor:** sujey
+- **Issue:** #09
+
+
+#### Task #14 - SQL Injection en rutas /play
+- **Tipo:** Verificado/Arreglado
+- **Detalle:** Se verificó que la vulnerabilidad de SQL Injection en la ruta `/play/<id>` ya está corregida. Se usa query parametrizada (`%s`) en lugar de concatenación directa. Esto previene ataques de inyección SQL que podrían comprometer la base de datos.  
+- **Archivos tocados:** Verificación de `app.py` (línea 170)
+- **Autor:** palomeque
+- **Issue:** #14
+
+#### Task #12 - Eliminación de Login
+- **Tipo:** Eliminado
+- **Detalle:** Eliminación completa del sistema de autenticación para acceso libre. Se eliminó la ruta `/login` del servidor y el formulario de inicio de sesión de la interfaz. Los backups se registran ahora bajo el usuario predeterminado 'web_user'.
+- **Archivos tocados:** `app.py`, `index.html`
+- **Autor:** sujey
+- **Issue:** #12
+
+### [v2.0.0] - 2026-02-26 - Rediseño Arquitectura MVC y PostgreSQL
+
+#### Task #42 - Rediseño ER, PostgreSQL y Estructura MVC
+- **Tipo:** Cambiado / Agregado
+- **Detalle:** Reestructuración mayor a arquitectura MVC (models, controllers, routes). Cambio a BD PostgreSQL, manejo de MP3 por FTP local (vsftpd) en Docker, y documentación del nuevo modelo de datos para autenticación y listas de canciones.
+- **Archivos tocados:** `DIAGRAMA_ER.md`, `backend/`, `frontend/README.md`
+- **Autor:** eduartrob
+- **Issue:** #42
+
 #### Task #43 - Limpiar el backend de archivos obsoletos
 - **Tipo:** Eliminado
 - **Detalle:** Limpieza exhaustiva del directorio raíz eliminando archivos obsoletos (app.py, server_old.py, upload_to_db.py, index.html) y la carpeta uploads/, migrando la lógica a la nueva estructura MVC.
