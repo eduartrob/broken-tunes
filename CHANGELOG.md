@@ -119,6 +119,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #45
 
+#### Task #65 - Controladores de Listas de Reproducción
+- **Tipo:** Agregado
+- **Detalle:** Implementación de controladores y rutas REST para la gestión de listas de reproducción con relación Muchos a Muchos (N:M). Soporta creación, eliminación (protegiendo listas default), consulta de detalles de lista y gestión de canciones (añadir/quitar) filtrado por usuario autenticado (JWT).
+- **Archivos tocados:** `backend/app/controllers/listSongController.py`, `backend/app/routes/listSongRoutes.py`, `backend/app/__init__.py`, `backend/app/models/listSongModel.py`
+- **Autor:** sujey
+- **Issue:** #65
+
 #### Task #06 - Sistema de versionado semántico
 - **Tipo:** Agregado
 - **Detalle:** Implementación de sistema de versionado semántico (SemVer). Creación de archivo `requirements.txt` con dependencias Python. Creación de archivo `VERSION` con versión actual. Nuevo endpoint `GET /api/version` para consultar versión. Documentación de versionado en README.
