@@ -1,36 +1,36 @@
 # backend/app/models/listSongModel.py
-# Modelo: listSong + listSongDetail — CRUD de listas de canciones (camelCase)
-# Tablas: listSong, listSongDetail
+# Modelos: listSong y listSongDetail — SQLAlchemy (camelCase)
 
-class ListSongModel:
-    """
-    Operaciones de base de datos para listSong y listSongDetail.
-    Al crear un usuario se generan 2 listas default:
-        - "Todas las canciones" (isDefault=True)
-        - "Favoritas" (isDefault=True)
-    Convención: camelCase para nombres de métodos y variables.
-    """
+from backend.app import db
+from datetime import datetime
 
-    def __init__(self, db):
-        self.db = db
 
-    def createDefaultLists(self, userId):
-        pass  # TODO: crear "Todas las canciones" y "Favoritas"
+class ListSong(db.Model):
+    """Lista de canciones perteneciente a un usuario."""
+    __tablename__ = 'listSong'
 
-    def getListsByUser(self, userId):
-        pass  # TODO: implementar
+    id        = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    userId    = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
+    name      = db.Column(db.String(255), nullable=False)
+    isDefault = db.Column(db.Boolean, default=False)
+    createdAt = db.Column(db.DateTime, default=datetime.utcnow)
 
-    def createList(self, userId, name):
-        pass  # TODO: implementar
+    # Relación con el detalle N:M
+    songs = db.relationship('ListSongDetail', backref='list', cascade='all, delete-orphan', lazy=True)
 
-    def deleteList(self, listId):
-        pass  # TODO: implementar
+    def toDict(self):
+        return {
+            'id':        self.id,
+            'userId':    self.userId,
+            'name':      self.name,
+            'isDefault': self.isDefault,
+            'createdAt': self.createdAt.isoformat() if self.createdAt else None
+        }
 
-    def addSongToList(self, listId, songId):
-        pass  # TODO: implementar
 
-    def removeSongFromList(self, listId, songId):
-        pass  # TODO: implementar
+class ListSongDetail(db.Model):
+    """Tabla intermedia N:M entre ListSong y Song."""
+    __tablename__ = 'listSongDetail'
 
-    def getSongsInList(self, listId):
-        pass  # TODO: implementar
+    listSongId = db.Column(db.Integer, db.ForeignKey('listSong.id', ondelete='CASCADE'), primary_key=True)
+    songId     = db.Column(db.Integer, db.ForeignKey('song.id', ondelete='CASCADE'), primary_key=True)

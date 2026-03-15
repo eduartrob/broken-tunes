@@ -1,0 +1,52 @@
+# backend/docker-compose.yml — Entorno de desarrollo (dev)
+# Levanta Flask, PostgreSQL y FTP para desarrollo local.
+# Uso: cd backend && docker compose up -d
+
+services:
+
+  flask:
+    build: .
+    container_name: broken_tunes_api
+    restart: always
+    env_file: ../.env
+    environment:
+      FLASK_ENV: dev
+      PYTHONPATH: /app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: broken_tunes_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ftp:
+    image: fauria/vsftpd
+    container_name: broken_tunes_ftp
+    restart: always
+    environment:
+      FTP_USER: ${FTP_USER:-ftpuser}
+      FTP_PASS: ${FTP_PASS:-ftppass}
+      PASV_MIN_PORT: 21100
+      PASV_MAX_PORT: 21110
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    volumes:
+      - ftp_songs:/home/vsftpd/${FTP_USER:-ftpuser}
+
+volumes:
+  postgres_data:
+  ftp_songs:

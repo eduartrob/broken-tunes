@@ -142,46 +142,35 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #12
 
+### [v2.0.0] - 2026-02-26 - Rediseño Arquitectura MVC y PostgreSQL
 
+#### Task #42 - Rediseño ER, PostgreSQL y Estructura MVC
+- **Tipo:** Cambiado / Agregado
+- **Detalle:** Reestructuración mayor a arquitectura MVC (models, controllers, routes). Cambio a BD PostgreSQL, manejo de MP3 por FTP local (vsftpd) en Docker, y documentación del nuevo modelo de datos para autenticación y listas de canciones.
+- **Archivos tocados:** `DIAGRAMA_ER.md`, `backend/`, `frontend/README.md`
+- **Autor:** eduartrob
+- **Issue:** #42
 
-<!-- 
-PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
+#### Task #43 - Limpiar el backend de archivos obsoletos
+- **Tipo:** Eliminado
+- **Detalle:** Limpieza exhaustiva del directorio raíz eliminando archivos obsoletos (app.py, server_old.py, upload_to_db.py, index.html) y la carpeta uploads/, migrando la lógica a la nueva estructura MVC.
+- **Archivos tocados:** `app.py`, `server_old.py`, `upload_to_db.py`, `index.html`, `uploads/`
+- **Autor:** eduartrob / sujey
+- **Issue:** #43
 
-#### Task #XX - [Título de la task]
-- **Tipo:** Agregado/Cambiado/Arreglado/Eliminado
-- **Detalle:** [Descripción breve de lo que se hizo]
-- **Archivos tocados:** `archivo1`, `archivo2`
-- **Autor:** [tu nombre/usuario]
-- **Issue:** #XX
--->
+#### Task #46 - Modelos PostgreSQL con SQLAlchemy y Alembic
+- **Tipo:** Agregado
+- **Detalle:** Creación de modelos de base de datos usando convención camelCase (userModel, songModel, listSongModel) con SQLAlchemy para PostgreSQL. Configuración de migraciones automáticas con Alembic.
+- **Archivos tocados:** `backend/app/models/`, `backend/migrations/`
+- **Autor:** eduartrob
+- **Issue:** #46
 
-### [v1.0.0] - 2026-01-14 - Versión inicial / MVP
-- **Tipo:** Agregado  
-- **Detalle:** app.py (endpoints básicos: /, /api/songs, /play/<id>, /login); UI básica; esquema inicial.  
-- **Archivos tocados:** `app.py`, `index.html`, `backup_db.sql`  
-- **Autor:** Backend / Frontend (roles)  
-- **Issue:** N/A
-
-### [v0.3.0] - 2026-01-14 - Backups y UI mejorada
-- **Tipo:** Cambiado / Agregado  
-- **Detalle:** Tabla `songs_backup` definida explícitamente; endpoints de backup; UI con sección Backups y botón Backup.  
-- **Archivos tocados:** `backup_db.sql`, `app.py`, `index.html`  
-- **Autor:** Backend / Frontend  
-- **Issue:** N/A
-
-### [v0.2.0] - 2026-01-14 - Datos de ejemplo ampliados
-- **Tipo:** Agregado  
-- **Detalle:** Muchas canciones de ejemplo añadidas (duplicados, caracteres especiales, etc.) para pruebas.  
-- **Archivos tocados:** `backup_db.sql`  
-- **Autor:** Documentación / Backend  
-- **Issue:** N/A
-
-### [v0.1.0] - 2026-01-14 - Scripts y tablas auxiliares
-- **Tipo:** Agregado  
-- **Detalle:** `upload_to_db.py`, `server_old.py`, `file_index` y otros scripts/utilidades añadidos.  
-- **Archivos tocados:** `upload_to_db.py`, `server_old.py`, `backup_db.sql`  
-- **Autor:** Backend  
-- **Issue:** N/A
+#### Task #50 - Release versión 2.0.0 y actualización de Changelog
+- **Tipo:** Documentación
+- **Detalle:** Actualización de la versión del proyecto a la 2.0.0. Limpieza profunda del CHANGELOG.md para eliminar el historial de la versión 1.x obsoleta y reflejar únicamente los cambios de la nueva arquitectura MVC.
+- **Archivos tocados:** `VERSION`, `CHANGELOG.md`
+- **Autor:** eduartrob
+- **Issue:** #50
 
 (Agrega nuevas entradas aquí arriba cada vez que hagas cambios.)
 
