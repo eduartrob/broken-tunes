@@ -90,6 +90,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #69
 
+#### Task #66 - Pruebas Unitarias de Backend HTTP Flask
+- **Tipo:** Agregado
+- **Detalle:** Implementación de 10 pruebas unitarias para handlers HTTP de Flask. Validación de manejo de JSON malformado, seguridad de tokens JWT (inexistentes/inválidos/expirados) y verificación de códigos de estado HTTP (200, 400, 401, 422) mediante el uso de mocks para controladores.
+- **Archivos tocados:** `backend/tests/api/test_api_handlers.py`
+- **Autor:** sujey
+- **Issue:** #66
+
 #### Configurar entornos Docker (Dev, Staging, Prod)
 - **Tipo:** Agregado
 - **Detalle:** Docker Compose con 3 entornos (dev, staging, prod): Flask, PostgreSQL y vsftpd. Archivos docker-compose.yml, docker-compose.staging.yml, docker-compose.prod.yml y .env.example.
