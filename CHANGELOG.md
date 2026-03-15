@@ -1,7 +1,7 @@
 <a name="top"></a>
 # CHANGELOG - BROKEN TUNES
 
-**Versión actual:** v1.0.0
+**Versión actual:** v2.0.0
 
 Este archivo registra cambios importantes del proyecto. Añade una entrada nueva arriba cada vez que completes un cambio relevante.
 
@@ -52,10 +52,52 @@ Cómo cambiar la versión en el changelog:
 
 > **📝 INSTRUCCIONES PARA EL EQUIPO:**
 > Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
-> Cuando hagamos release, esta sección se convertirá en `[v1.1.0]` y actualizaremos `VERSION`.
+> Cuando hagamos release, esta sección se convertirá en la próxima versión y actualizaremos `VERSION`.
 
-<<<<<<< HEAD
-=======
+#### Task #65 - Controladores de Listas de Reproducción
+- **Tipo:** Agregado
+- **Detalle:** Implementación de controladores y rutas REST para la gestión de listas de reproducción con relación Muchos a Muchos (N:M). Soporta creación, eliminación (protegiendo listas default), consulta de detalles de lista y gestión de canciones (añadir/quitar) filtrado por usuario autenticado (JWT).
+- **Archivos tocados:** `backend/app/controllers/listSongController.py`, `backend/app/routes/listSongRoutes.py`, `backend/app/__init__.py`, `backend/app/models/listSongModel.py`
+- **Autor:** sujey
+- **Issue:** #65
+
+#### Configurar entornos Docker (Dev, Staging, Prod)
+- **Tipo:** Agregado
+- **Detalle:** Docker Compose con 3 entornos (dev, staging, prod): Flask, PostgreSQL y vsftpd. Archivos docker-compose.yml, docker-compose.staging.yml, docker-compose.prod.yml y .env.example.
+- **Archivos tocados:** `docker-compose*.yml`, `.env.example`, `backend/Dockerfile`, `backend/requirements.txt`
+- **Autor:** Sujey Calderón
+- **Issue:** N/A (realizado antes del backlog)
+
+#### Configurar CORS del Backend para el Frontend
+- **Tipo:** Agregado
+- **Detalle:** Integración de Flask-CORS para permitir peticiones desde el frontend en distintos hosts/puertos (OPTIONS preflight). Orígenes configurables por .env (CORS_ORIGINS) en dev/staging/prod.
+- **Archivos tocados:** `backend/app/__init__.py`, `backend/config.py`, `backend/requirements.txt`, `.env.example`
+- **Autor:** eduartrob
+- **Issue:** #75
+
+#### Eliminar scripts de utilidad ajenos al proyecto
+- **Tipo:** Eliminado
+- **Detalle:** Eliminación de md_to_docx.py y convert.py (scripts personales de conversión/exportación, no parte de la rockola). Añadidos a .gitignore.
+- **Archivos tocados:** `md_to_docx.py`, `convert.py`, `.gitignore`
+- **Autor:** eduartrob
+- **Issue:** N/A
+
+#### Controladores y CRUD de Canciones + FTP
+- **Tipo:** Agregado
+- **Detalle:** Lógica completa para CRUD de canciones: recepción de MP3 por POST, subida al servidor FTP (vsftpd) vía red Docker, guardado de metadatos y ruta en PostgreSQL. Endpoints: GET /api/songs (listar), POST /api/songs (subir con validación estricta de extensión .mp3), DELETE /api/songs/:id (borrar en BD y FTP), GET /api/songs/:id/play (stream del audio).
+- **Archivos tocados:** `backend/app/controllers/songController.py`, `backend/app/routes/songRoutes.py`, `backend/app/services/ftpService.py` (nuevo)
+- **Autor:** eduartrob
+- **Issue:** #48 (relacionado)
+
+### [v2.0.0] - 2026-02-26 - Rediseño Arquitectura MVC y PostgreSQL
+
+#### Task #42 - Rediseño ER, PostgreSQL y Estructura MVC
+- **Tipo:** Cambiado / Agregado
+- **Detalle:** Reestructuración mayor a arquitectura MVC (models, controllers, routes). Cambio a BD PostgreSQL, manejo de MP3 por FTP local (vsftpd) en Docker, y documentación del nuevo modelo de datos para autenticación y listas de canciones.
+- **Archivos tocados:** `DIAGRAMA_ER.md`, `backend/`, `frontend/README.md`
+- **Autor:** eduartrob
+- **Issue:** #42
+
 #### Task #43 - Limpiar el backend de los archivos obsoletos
 - **Tipo:** Eliminado
 - **Detalle:** Reorganización del proyecto para eliminar archivos legacy y obsoletos del sistema anterior radicados en la raíz. Se eliminaron `app.py`, `server_old.py`, `upload_to_db.py` e `index.html`. Limpieza de directorios temporales y verificación de reglas de exclusión en `.gitignore` para mantener el orden y la limpieza del repositorio.
@@ -84,7 +126,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #45
 
->>>>>>> Calderon/45
+#### Task #65 - Controladores de Listas de Reproducción
+- **Tipo:** Agregado
+- **Detalle:** Implementación de controladores y rutas REST para la gestión de listas de reproducción con relación Muchos a Muchos (N:M). Soporta creación, eliminación (protegiendo listas default), consulta de detalles de lista y gestión de canciones (añadir/quitar) filtrado por usuario autenticado (JWT).
+- **Archivos tocados:** `backend/app/controllers/listSongController.py`, `backend/app/routes/listSongRoutes.py`, `backend/app/__init__.py`, `backend/app/models/listSongModel.py`
+- **Autor:** sujey
+- **Issue:** #65
+
 #### Task #06 - Sistema de versionado semántico
 - **Tipo:** Agregado
 - **Detalle:** Implementación de sistema de versionado semántico (SemVer). Creación de archivo `requirements.txt` con dependencias Python. Creación de archivo `VERSION` con versión actual. Nuevo endpoint `GET /api/version` para consultar versión. Documentación de versionado en README.
@@ -136,46 +184,35 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #12
 
+### [v2.0.0] - 2026-02-26 - Rediseño Arquitectura MVC y PostgreSQL
 
+#### Task #42 - Rediseño ER, PostgreSQL y Estructura MVC
+- **Tipo:** Cambiado / Agregado
+- **Detalle:** Reestructuración mayor a arquitectura MVC (models, controllers, routes). Cambio a BD PostgreSQL, manejo de MP3 por FTP local (vsftpd) en Docker, y documentación del nuevo modelo de datos para autenticación y listas de canciones.
+- **Archivos tocados:** `DIAGRAMA_ER.md`, `backend/`, `frontend/README.md`
+- **Autor:** eduartrob
+- **Issue:** #42
 
-<!-- 
-PLANTILLA PARA NUEVAS TASKS (copia y pega debajo):
+#### Task #43 - Limpiar el backend de archivos obsoletos
+- **Tipo:** Eliminado
+- **Detalle:** Limpieza exhaustiva del directorio raíz eliminando archivos obsoletos (app.py, server_old.py, upload_to_db.py, index.html) y la carpeta uploads/, migrando la lógica a la nueva estructura MVC.
+- **Archivos tocados:** `app.py`, `server_old.py`, `upload_to_db.py`, `index.html`, `uploads/`
+- **Autor:** eduartrob / sujey
+- **Issue:** #43
 
-#### Task #XX - [Título de la task]
-- **Tipo:** Agregado/Cambiado/Arreglado/Eliminado
-- **Detalle:** [Descripción breve de lo que se hizo]
-- **Archivos tocados:** `archivo1`, `archivo2`
-- **Autor:** [tu nombre/usuario]
-- **Issue:** #XX
--->
+#### Task #46 - Modelos PostgreSQL con SQLAlchemy y Alembic
+- **Tipo:** Agregado
+- **Detalle:** Creación de modelos de base de datos usando convención camelCase (userModel, songModel, listSongModel) con SQLAlchemy para PostgreSQL. Configuración de migraciones automáticas con Alembic.
+- **Archivos tocados:** `backend/app/models/`, `backend/migrations/`
+- **Autor:** eduartrob
+- **Issue:** #46
 
-### [v1.0.0] - 2026-01-14 - Versión inicial / MVP
-- **Tipo:** Agregado  
-- **Detalle:** app.py (endpoints básicos: /, /api/songs, /play/<id>, /login); UI básica; esquema inicial.  
-- **Archivos tocados:** `app.py`, `index.html`, `backup_db.sql`  
-- **Autor:** Backend / Frontend (roles)  
-- **Issue:** N/A
-
-### [v0.3.0] - 2026-01-14 - Backups y UI mejorada
-- **Tipo:** Cambiado / Agregado  
-- **Detalle:** Tabla `songs_backup` definida explícitamente; endpoints de backup; UI con sección Backups y botón Backup.  
-- **Archivos tocados:** `backup_db.sql`, `app.py`, `index.html`  
-- **Autor:** Backend / Frontend  
-- **Issue:** N/A
-
-### [v0.2.0] - 2026-01-14 - Datos de ejemplo ampliados
-- **Tipo:** Agregado  
-- **Detalle:** Muchas canciones de ejemplo añadidas (duplicados, caracteres especiales, etc.) para pruebas.  
-- **Archivos tocados:** `backup_db.sql`  
-- **Autor:** Documentación / Backend  
-- **Issue:** N/A
-
-### [v0.1.0] - 2026-01-14 - Scripts y tablas auxiliares
-- **Tipo:** Agregado  
-- **Detalle:** `upload_to_db.py`, `server_old.py`, `file_index` y otros scripts/utilidades añadidos.  
-- **Archivos tocados:** `upload_to_db.py`, `server_old.py`, `backup_db.sql`  
-- **Autor:** Backend  
-- **Issue:** N/A
+#### Task #50 - Release versión 2.0.0 y actualización de Changelog
+- **Tipo:** Documentación
+- **Detalle:** Actualización de la versión del proyecto a la 2.0.0. Limpieza profunda del CHANGELOG.md para eliminar el historial de la versión 1.x obsoleta y reflejar únicamente los cambios de la nueva arquitectura MVC.
+- **Archivos tocados:** `VERSION`, `CHANGELOG.md`
+- **Autor:** eduartrob
+- **Issue:** #50
 
 (Agrega nuevas entradas aquí arriba cada vez que hagas cambios.)
 

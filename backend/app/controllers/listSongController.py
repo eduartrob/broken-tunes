@@ -1,26 +1,93 @@
 # backend/app/controllers/listSongController.py
-# Controller: ListSong — lógica de negocio para listas de canciones (camelCase)
+# Controller: ListSong — gestión de listas (camelCase)
+
+from backend.app import db
+from backend.app.models.listSongModel import ListSong, ListSongDetail
+from backend.app.models.songModel import Song
 
 class ListSongController:
     """
-    Lógica de negocio para listas de canciones por usuario.
-    Convención: camelCase.
+    Controlador para la gestión de listas de reproducción.
     """
 
-    def __init__(self, listSongModel):
-        self.listSongModel = listSongModel
+    @staticmethod
+    def getUserLists(userId):
+        lists = ListSong.query.filter_by(userId=userId).all()
+        return [l.toDict() for l in lists], 200
 
-    def getListsByUser(self, userId):
-        pass  # TODO: implementar
+    @staticmethod
+    def getListDetails(listId, userId):
+        playlist = ListSong.query.filter_by(id=listId, userId=userId).first()
+        if not playlist:
+            return {"error": "Lista no encontrada"}, 404
+        
+        # Obtener las canciones de esta lista
+        song_details = []
+        for detail in playlist.songs:
+            song_details.append(detail.song.toDict())
+            
+        result = playlist.toDict()
+        result['songs'] = song_details
+        return result, 200
 
-    def createList(self, userId, name):
-        pass  # TODO: implementar
+    @staticmethod
+    def createList(userId, name):
+        if not name:
+            return {"error": "El nombre de la lista es requerido"}, 400
+            
+        new_list = ListSong(userId=userId, name=name, isDefault=False)
+        db.session.add(new_list)
+        db.session.commit()
+        return new_list.toDict(), 201
 
-    def deleteList(self, listId):
-        pass  # TODO: verificar que no sea lista default antes de borrar
+    @staticmethod
+    def deleteList(listId, userId):
+        playlist = ListSong.query.filter_by(id=listId, userId=userId).first()
+        if not playlist:
+            return {"error": "Lista no encontrada"}, 404
+            
+        if playlist.isDefault:
+            return {"error": "No se pueden eliminar las listas por defecto"}, 403
+            
+        db.session.delete(playlist)
+        db.session.commit()
+        return {"message": "Lista eliminada exitosamente"}, 200
 
-    def addSongToList(self, listId, songId):
-        pass  # TODO: implementar
+    @staticmethod
+    def addSongToList(listId, songId, userId):
+        # Verificar que la lista pertenece al usuario
+        playlist = ListSong.query.filter_by(id=listId, userId=userId).first()
+        if not playlist:
+            return {"error": "Lista no encontrada"}, 404
+            
+        # Verificar que la canción existe
+        song = Song.query.get(songId)
+        if not song:
+            return {"error": "Canción no encontrada"}, 404
+            
+        # Verificar si ya está en la lista
+        exists = ListSongDetail.query.filter_by(listSongId=listId, songId=songId).first()
+        if exists:
+            return {"message": "La canción ya está en la lista"}, 200
+            
+        # Agregar canción a la lista
+        new_detail = ListSongDetail(listSongId=listId, songId=songId)
+        db.session.add(new_detail)
+        db.session.commit()
+        return {"message": "Canción añadida a la lista"}, 201
 
-    def removeSongFromList(self, listId, songId):
-        pass  # TODO: implementar
+    @staticmethod
+    def removeSongFromList(listId, songId, userId):
+        # Verificar que la lista pertenece al usuario
+        playlist = ListSong.query.filter_by(id=listId, userId=userId).first()
+        if not playlist:
+            return {"error": "Lista no encontrada"}, 404
+            
+        # Buscar el registro de la relación
+        detail = ListSongDetail.query.filter_by(listSongId=listId, songId=songId).first()
+        if not detail:
+            return {"error": "La canción no está en esta lista"}, 404
+            
+        db.session.delete(detail)
+        db.session.commit()
+        return {"message": "Canción eliminada de la lista"}, 200

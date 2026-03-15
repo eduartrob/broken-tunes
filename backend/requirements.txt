@@ -2,6 +2,16 @@
 # Instalar con: pip install -r requirements.txt
 
 flask
-psycopg2-binary
+flask-cors
 python-dotenv
+psycopg2-binary
 gunicorn
+
+# ORM y migraciones
+flask-sqlalchemy
+flask-migrate
+
+# Autenticación
+flask-jwt-extended
+flask-bcrypt
+bcrypt
