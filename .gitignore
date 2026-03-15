@@ -11,7 +11,7 @@ venv/
 .venv/
 
 # Uploads
-uploads/
+uploads/*.mp3
 
 # Logs
 *.log
