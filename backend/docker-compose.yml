@@ -1,9 +1,4 @@
-# backend/docker-compose.yml — Entorno de desarrollo (dev)
-# Levanta Flask, PostgreSQL y FTP para desarrollo local.
-# Uso: cd backend && docker compose up -d
-
 services:
-
   flask:
     build: .
     container_name: broken_tunes_api
@@ -13,12 +8,21 @@ services:
       FLASK_ENV: dev
       PYTHONPATH: /app
     ports:
-      - "5000:5000"
+    - 5000:5000
     depends_on:
-      - postgres
+    - postgres
     volumes:
-      - .:/app
-
+    - .:/app
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:5000/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
   postgres:
     image: postgres:16-alpine
     container_name: broken_tunes_db
@@ -28,10 +32,16 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      - "5432:5432"
+    - 5432:5432
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-
+    - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER:-eduartrob} -d ${POSTGRES_DB:-broken_tunes}
+      interval: 10s
+      timeout: 5s
+      retries: 5
   ftp:
     image: fauria/vsftpd
     container_name: broken_tunes_ftp
@@ -42,11 +52,17 @@ services:
       PASV_MIN_PORT: 21100
       PASV_MAX_PORT: 21110
     ports:
-      - "21:21"
-      - "21100-21110:21100-21110"
+    - '21:21'
+    - 21100-21110:21100-21110
     volumes:
-      - ftp_songs:/home/vsftpd/${FTP_USER:-ftpuser}
-
+    - ftp_songs:/home/vsftpd/${FTP_USER:-ftpuser}
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - nc -z localhost 21 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 3
 volumes:
-  postgres_data:
-  ftp_songs:
+  postgres_data: null
+  ftp_songs: null
