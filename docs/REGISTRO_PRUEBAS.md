@@ -32,60 +32,58 @@
 > **Comando:** `PYTHONPATH=backend python -m pytest backend/tests/ -v`  
 > **Ambiente:** Python 3.13.7, pytest-9.0.2, SQLite (testing), FTP Mock
 
-### Evidencia de Resumen Dashboard
-![Resumen de Pruebas 124/124](img/test_summary.png)
-
 ### Evidencia de Terminal (Pytest)
-![Terminal Pytest Evidence](img/terminal_evidence.png)
-
 ```
 ============================= test session starts ==============================
-platform linux -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0
+platform linux -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- /home/eduartrob/Documentos/mantenimientoSoftware/bootcamp-mantenimiento-equipo-f/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/eduartrob/Documentos/mantenimientoSoftware/bootcamp-mantenimiento-equipo-f/backend
 configfile: pytest.ini
-collected 73 items
+plugins: flask-1.3.0
+collecting ... collected 73 items
 
-backend/tests/api/test_api_handlers.py::test_register_malformed_json     PASSED [  1%]
-backend/tests/api/test_api_handlers.py::test_login_malformed_json         PASSED [  2%]
-backend/tests/api/test_api_handlers.py::test_add_song_missing_id          PASSED [  4%]
-backend/tests/api/test_api_handlers.py::test_create_list_malformed_json   PASSED [  5%]
-backend/tests/api/test_api_handlers.py::test_me_missing_token             PASSED [  6%]
-backend/tests/api/test_api_handlers.py::test_get_lists_no_token           PASSED [  8%]
-backend/tests/api/test_api_handlers.py::test_create_list_no_token         PASSED [  9%]
-backend/tests/api/test_api_handlers.py::test_me_invalid_token             PASSED [ 10%]
-backend/tests/api/test_api_handlers.py::test_auth_me_success_mock         PASSED [ 12%]
-backend/tests/api/test_api_handlers.py::test_get_lists_success_mock       PASSED [ 13%]
-backend/tests/db/test_models_logic.py::test_user_model_creation           PASSED [ 15%]
-backend/tests/db/test_models_logic.py::test_user_null_name                PASSED [ 16%]
-backend/tests/db/test_models_logic.py::test_user_duplicate_email          PASSED [ 17%]
-backend/tests/db/test_models_logic.py::test_song_model_creation           PASSED [ 19%]
-backend/tests/db/test_models_logic.py::test_automatic_lists_on_creation   PASSED [ 20%]
-backend/tests/db/test_models_logic.py::test_list_owner_association        PASSED [ 21%]
-backend/tests/db/test_models_logic.py::test_cascade_delete_user_lists     PASSED [ 23%]
-backend/tests/db/test_models_logic.py::test_cascade_delete_list_details   PASSED [ 24%]
-backend/tests/db/test_models_logic.py::test_list_name_null_constraint     PASSED [ 26%]
-backend/tests/db/test_models_logic.py::test_list_song_default_flag        PASSED [ 27%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_register_success  PASSED [ 28%]
+backend/tests/api/test_api_handlers.py::test_register_malformed_json PASSED [  1%]
+backend/tests/api/test_api_handlers.py::test_login_malformed_json PASSED [  2%]
+backend/tests/api/test_api_handlers.py::test_add_song_missing_id PASSED  [  4%]
+backend/tests/api/test_api_handlers.py::test_create_list_malformed_json PASSED [  5%]
+backend/tests/api/test_api_handlers.py::test_me_missing_token PASSED     [  6%]
+backend/tests/api/test_api_handlers.py::test_get_lists_no_token PASSED   [  8%]
+backend/tests/api/test_api_handlers.py::test_create_list_no_token PASSED [  9%]
+backend/tests/api/test_api_handlers.py::test_me_invalid_token PASSED     [ 10%]
+backend/tests/api/test_api_handlers.py::test_auth_me_success_mock PASSED [ 12%]
+backend/tests/api/test_api_handlers.py::test_get_lists_success_mock PASSED [ 13%]
+backend/tests/db/test_models_logic.py::test_user_model_creation PASSED   [ 15%]
+backend/tests/db/test_models_logic.py::test_user_null_name PASSED        [ 16%]
+backend/tests/db/test_models_logic.py::test_user_duplicate_email PASSED  [ 17%]
+backend/tests/db/test_models_logic.py::test_song_model_creation PASSED   [ 19%]
+backend/tests/db/test_models_logic.py::test_automatic_lists_on_creation PASSED [ 20%]
+backend/tests/db/test_models_logic.py::test_list_owner_association PASSED [ 21%]
+backend/tests/db/test_models_logic.py::test_cascade_delete_user_lists PASSED [ 23%]
+backend/tests/db/test_models_logic.py::test_cascade_delete_list_details PASSED [ 24%]
+backend/tests/db/test_models_logic.py::test_list_name_null_constraint PASSED [ 26%]
+backend/tests/db/test_models_logic.py::test_list_song_default_flag PASSED [ 27%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_register_success PASSED [ 28%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_register_duplicate_email PASSED [ 30%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_login_success     PASSED [ 31%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_login_fail        PASSED [ 32%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_get_profile_me    PASSED [ 34%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_login_success PASSED [ 31%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_login_fail PASSED [ 32%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_get_profile_me PASSED [ 34%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_upload_song_success PASSED [ 35%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_get_all_songs     PASSED [ 36%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_get_all_songs PASSED [ 36%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_upload_invalid_format PASSED [ 38%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_delete_song       PASSED [ 39%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_stream_song       PASSED [ 41%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_delete_song PASSED [ 39%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_stream_song PASSED [ 41%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_create_custom_list PASSED [ 42%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_delete_protected_list_fail PASSED [ 43%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_get_list_details  PASSED [ 45%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_list_user_lists   PASSED [ 46%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_get_list_details PASSED [ 45%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_list_user_lists PASSED [ 46%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_delete_custom_list_success PASSED [ 47%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_full_user_flow    PASSED [ 49%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_full_user_flow PASSED [ 49%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_guest_flow_denial PASSED [ 50%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_multi_list_persistence PASSED [ 52%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_cross_user_security PASSED [ 53%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_cascade_delete_user PASSED [ 54%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_route_not_found  PASSED [ 56%]
-backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_bad_jwt_format   PASSED [ 57%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_route_not_found PASSED [ 56%]
+backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_bad_jwt_format PASSED [ 57%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_upload_empty_filename PASSED [ 58%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_add_inexistent_song_to_list PASSED [ 60%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_remove_song_not_in_list PASSED [ 61%]
@@ -94,31 +92,31 @@ backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_json_mimetype_check PASS
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_song_id_consistency_navigation PASSED [ 65%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_wrong_method_all_songs PASSED [ 67%]
 backend/tests/e2e/test_e2e_flows.py::TestE2EFlows::test_unauthorized_me_access PASSED [ 68%]
-backend/tests/ftp/test_ftp_service.py::TestFtpService::test_init          PASSED [ 69%]
+backend/tests/ftp/test_ftp_service.py::TestFtpService::test_init PASSED  [ 69%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_connect_success PASSED [ 71%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_ensure_dir_already_exists PASSED [ 72%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_ensure_dir_creates_new PASSED [ 73%]
-backend/tests/ftp/test_ftp_service.py::TestFtpService::test_upload_bytes  PASSED [ 75%]
+backend/tests/ftp/test_ftp_service.py::TestFtpService::test_upload_bytes PASSED [ 75%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_upload_file_like PASSED [ 76%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_upload_error_handling PASSED [ 78%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_delete_success PASSED [ 79%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_delete_ignores_exception PASSED [ 80%]
 backend/tests/ftp/test_ftp_service.py::TestFtpService::test_get_file_success PASSED [ 82%]
-backend/tests/regression/test_base.py::test_healthcheck_like_base         PASSED [ 83%]
-backend/tests/regression/test_base.py::test_get_all_songs_empty           PASSED [ 84%]
-backend/tests/regression/test_base.py::test_get_all_songs_with_data       PASSED [ 86%]
+backend/tests/regression/test_base.py::test_healthcheck_like_base PASSED [ 83%]
+backend/tests/regression/test_base.py::test_get_all_songs_empty PASSED   [ 84%]
+backend/tests/regression/test_base.py::test_get_all_songs_with_data PASSED [ 86%]
 backend/tests/regression/test_regression_suite.py::test_user_registration PASSED [ 87%]
 backend/tests/regression/test_regression_suite.py::test_user_registration_duplicate_email PASSED [ 89%]
 backend/tests/regression/test_regression_suite.py::test_user_login_success PASSED [ 90%]
-backend/tests/regression/test_regression_suite.py::test_user_login_fail   PASSED [ 91%]
-backend/tests/regression/test_regression_suite.py::test_get_user_profile  PASSED [ 93%]
+backend/tests/regression/test_regression_suite.py::test_user_login_fail PASSED [ 91%]
+backend/tests/regression/test_regression_suite.py::test_get_user_profile PASSED [ 93%]
 backend/tests/regression/test_regression_suite.py::test_automatic_default_lists PASSED [ 94%]
 backend/tests/regression/test_regression_suite.py::test_create_custom_playlist PASSED [ 95%]
 backend/tests/regression/test_regression_suite.py::test_list_user_playlists PASSED [ 97%]
 backend/tests/regression/test_regression_suite.py::test_add_song_to_playlist PASSED [ 98%]
-backend/tests/regression/test_regression_suite.py::test_remove_song_from_playlist PASSED [100%]
+backend/tests/regression/test_regression_suite.py::test_delete_playlist_protection PASSED [100%]
 
-====================== 73 passed, 168 warnings in 17.77s ======================
+====================== 73 passed, 168 warnings in 15.45s =======================
 ```
 
 ---
