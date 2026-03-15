@@ -1,7 +1,7 @@
 <a name="top"></a>
 # CHANGELOG - BROKEN TUNES
 
-**Versión actual:** v1.0.0
+**Versión actual:** v2.0.0
 
 Este archivo registra cambios importantes del proyecto. Añade una entrada nueva arriba cada vez que completes un cambio relevante.
 
@@ -52,7 +52,16 @@ Cómo cambiar la versión en el changelog:
 
 > **📝 INSTRUCCIONES PARA EL EQUIPO:**
 > Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
-> When hagamos release, esta sección se convertirá en `[v1.1.0]` y actualizaremos `VERSION`.
+> Cuando hagamos release, esta sección se convertirá en la próxima versión y actualizaremos `VERSION`.
+
+### [v2.0.0] - 2026-02-26 - Rediseño Arquitectura MVC y PostgreSQL
+
+#### Task #42 - Rediseño ER, PostgreSQL y Estructura MVC
+- **Tipo:** Cambiado / Agregado
+- **Detalle:** Reestructuración mayor a arquitectura MVC (models, controllers, routes). Cambio a BD PostgreSQL, manejo de MP3 por FTP local (vsftpd) en Docker, y documentación del nuevo modelo de datos para autenticación y listas de canciones.
+- **Archivos tocados:** `DIAGRAMA_ER.md`, `backend/`, `frontend/README.md`
+- **Autor:** eduartrob
+- **Issue:** #42
 
 #### Task #43 - Limpiar el backend de los archivos obsoletos
 - **Tipo:** Eliminado
