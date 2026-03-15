@@ -54,6 +54,34 @@ Cómo cambiar la versión en el changelog:
 > Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
 > Cuando hagamos release, esta sección se convertirá en la próxima versión y actualizaremos `VERSION`.
 
+#### Configurar entornos Docker (Dev, Staging, Prod)
+- **Tipo:** Agregado
+- **Detalle:** Docker Compose con 3 entornos (dev, staging, prod): Flask, PostgreSQL y vsftpd. Archivos docker-compose.yml, docker-compose.staging.yml, docker-compose.prod.yml y .env.example.
+- **Archivos tocados:** `docker-compose*.yml`, `.env.example`, `backend/Dockerfile`, `backend/requirements.txt`
+- **Autor:** Sujey Calderón
+- **Issue:** N/A (realizado antes del backlog)
+
+#### Configurar CORS del Backend para el Frontend
+- **Tipo:** Agregado
+- **Detalle:** Integración de Flask-CORS para permitir peticiones desde el frontend en distintos hosts/puertos (OPTIONS preflight). Orígenes configurables por .env (CORS_ORIGINS) en dev/staging/prod.
+- **Archivos tocados:** `backend/app/__init__.py`, `backend/config.py`, `backend/requirements.txt`, `.env.example`
+- **Autor:** eduartrob
+- **Issue:** #75
+
+#### Eliminar scripts de utilidad ajenos al proyecto
+- **Tipo:** Eliminado
+- **Detalle:** Eliminación de md_to_docx.py y convert.py (scripts personales de conversión/exportación, no parte de la rockola). Añadidos a .gitignore.
+- **Archivos tocados:** `md_to_docx.py`, `convert.py`, `.gitignore`
+- **Autor:** eduartrob
+- **Issue:** N/A
+
+#### Controladores y CRUD de Canciones + FTP
+- **Tipo:** Agregado
+- **Detalle:** Lógica completa para CRUD de canciones: recepción de MP3 por POST, subida al servidor FTP (vsftpd) vía red Docker, guardado de metadatos y ruta en PostgreSQL. Endpoints: GET /api/songs (listar), POST /api/songs (subir con validación estricta de extensión .mp3), DELETE /api/songs/:id (borrar en BD y FTP), GET /api/songs/:id/play (stream del audio).
+- **Archivos tocados:** `backend/app/controllers/songController.py`, `backend/app/routes/songRoutes.py`, `backend/app/services/ftpService.py` (nuevo)
+- **Autor:** eduartrob
+- **Issue:** #48 (relacionado)
+
 ### [v2.0.0] - 2026-02-26 - Rediseño Arquitectura MVC y PostgreSQL
 
 #### Task #42 - Rediseño ER, PostgreSQL y Estructura MVC
