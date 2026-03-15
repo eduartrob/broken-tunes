@@ -1,7 +1,7 @@
 # backend/app/models/listSongModel.py
 # Modelos: listSong y listSongDetail — SQLAlchemy (camelCase)
 
-from backend.app import db
+from app import db
 from datetime import datetime
 
 class ListSong(db.Model):

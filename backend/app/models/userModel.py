@@ -1,7 +1,7 @@
 # backend/app/models/userModel.py
 # Modelo: users — SQLAlchemy (camelCase)
 
-from backend.app import db, bcrypt
+from app import db, bcrypt
 from datetime import datetime
 
 class User(db.Model):
