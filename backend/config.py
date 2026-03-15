@@ -1,0 +1,38 @@
+# backend/config.py
+# Configuración por entorno: dev, staging, prod
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    SECRET_KEY = os.getenv('FLASK_SECRET_KEY', 'change-me')
+    POSTGRES_HOST     = os.getenv('POSTGRES_HOST', 'postgres')
+    POSTGRES_USER     = os.getenv('POSTGRES_USER')
+    POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD')
+    POSTGRES_DB       = os.getenv('POSTGRES_DB', 'broken_tunes')
+    FTP_HOST    = os.getenv('FTP_HOST', 'ftp')
+    FTP_USER    = os.getenv('FTP_USER', 'ftpuser')
+    FTP_PASS    = os.getenv('FTP_PASS', 'ftppass')
+    FTP_DIR     = os.getenv('FTP_DIR', '/songs')
+    DEBUG       = False
+    TESTING     = False
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+
+class StagingConfig(Config):
+    DEBUG = False
+    TESTING = True
+
+class ProductionConfig(Config):
+    DEBUG = False
+    TESTING = False
+
+config = {
+    'dev':     DevelopmentConfig,
+    'staging': StagingConfig,
+    'prod':    ProductionConfig,
+    'default': DevelopmentConfig
+}
