@@ -97,6 +97,13 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** sujey
 - **Issue:** #66
 
+#### Task #67 - Pruebas Unitarias de Base de Datos PostgreSQL
+- **Tipo:** Agregado
+- **Detalle:** Implementación de 10 pruebas unitarias sobre los modelos de SQLAlchemy. Validación de restricciones de tabla (`UNIQUE`, `NULL`), integridad referencial mediante eliminaciones en cascada (`OnDelete CASCADE`) y lógica de negocio a nivel de modelo (creación automática de listas predeterminadas).
+- **Archivos tocados:** `backend/tests/db/test_models_logic.py`
+- **Autor:** sujey
+- **Issue:** #67
+
 #### Configurar entornos Docker (Dev, Staging, Prod)
 - **Tipo:** Agregado
 - **Detalle:** Docker Compose con 3 entornos (dev, staging, prod): Flask, PostgreSQL y vsftpd. Archivos docker-compose.yml, docker-compose.staging.yml, docker-compose.prod.yml y .env.example.
