@@ -26,7 +26,7 @@
 
 ---
 
-## 🎯 Evidencia de Ejecución — Sesión 2026-03-15
+##  Evidencia de Ejecución — Sesión 2026-03-15
 
 > **Ejecutor:** Eduardo Palomeque  
 > **Comando:** `PYTHONPATH=backend python -m pytest backend/tests/ -v`  
