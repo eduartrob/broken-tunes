@@ -27,6 +27,10 @@ class Config:
 
     JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'jwt-change-me')
 
+    # CORS: orígenes permitidos (separados por coma). En PROD/STAGING definir en .env
+    _origins = os.getenv('CORS_ORIGINS', 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173')
+    CORS_ORIGINS = [x.strip() for x in _origins.split(',') if x.strip()]
+
     DEBUG       = False
     TESTING     = False
 
