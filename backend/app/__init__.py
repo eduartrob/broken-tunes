@@ -39,9 +39,11 @@ def createApp(env='default'):
     from .routes.authRoutes import authBp
     from .routes.songRoutes import songBp
     from .routes.listSongRoutes import listSongBp
+    from .routes.healthRoutes import healthBp
 
     app.register_blueprint(authBp)
     app.register_blueprint(songBp)
     app.register_blueprint(listSongBp)
+    app.register_blueprint(healthBp)
 
     return app

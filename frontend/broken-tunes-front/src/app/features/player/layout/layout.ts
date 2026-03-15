@@ -1,79 +1,127 @@
-import { Component } from '@angular/core';
+// layout.ts — Componente principal del player conectado al backend
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-// Interfaces basadas en tu README y código anterior
-export interface Playlist {
-  id: number;
-  name: string;
-  isDefault: boolean;
-  icon?: string;
-}
-
-export interface Song {
-  id: number;
-  title: string;
-  artist: string;
-  isFavorite: boolean;
-}
-
-export interface Backup {
-  id: number;
-  title: string;
-  backed_up_at: string;
-}
+import { FormsModule } from '@angular/forms';
+import { RouterModule, Router } from '@angular/router';
+import { ApiService, Song, Playlist } from '../../../services/api.service';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './layout.html',
   styleUrls: ['./layout.scss']
 })
-export class LayoutComponent {
-  // 1. Listas según el README
-  playlists: Playlist[] = [
-    { id: 1, name: 'Todas las canciones', isDefault: true, icon: '🎵' },
-    { id: 2, name: 'Favoritas', isDefault: true, icon: '⭐' },
-    { id: 3, name: 'Rock 90s', isDefault: false, icon: '📋' },
-    { id: 4, name: 'Para programar', isDefault: false, icon: '📋' }
-  ];
-
-  // 2. Canciones simuladas
-  songs: Song[] = [
-    { id: 1, title: 'Echoes of the Void', artist: 'Unknown Artist', isFavorite: true },
-    { id: 2, title: 'Midnight Highway', artist: 'Neon Dreams', isFavorite: false },
-    { id: 3, title: 'Synthesize Me', artist: 'The Grid', isFavorite: false }
-  ];
-
-  // 3. Backups simulados
-  backups: Backup[] = [
-    { id: 101, title: 'Echoes of the Void', backed_up_at: '2026-02-19 10:00' }
-  ];
-
-  activePlaylistId = 1;
+export class LayoutComponent implements OnInit {
+  playlists: Playlist[] = [];
+  songs: Song[] = [];
+  activePlaylistId: number | null = null;
   playbackSpeed = 1.0;
+  currentSongUrl = '';
+  currentSongTitle = '';
+  currentSongArtist = '';
+  newListName = '';
+  showNewListForm = false;
+  loading = false;
+  errorMsg = '';
 
-  // Funciones de UI
+  constructor(private api: ApiService, private router: Router) {}
+
+  ngOnInit() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.loadLists();
+    this.loadSongs();
+  }
+
+  // --- CARGA DE DATOS ---
+  loadLists() {
+    this.api.getLists().subscribe({
+      next: (lists) => {
+        this.playlists = lists.map(l => ({
+          ...l,
+          icon: l.isDefault ? (l.name === 'Favoritas' ? '⭐' : '🎵') : '📋'
+        }));
+        if (this.playlists.length > 0) {
+          this.activePlaylistId = this.playlists[0].id;
+        }
+      },
+      error: () => { this.errorMsg = 'No se pudieron cargar las listas.'; }
+    });
+  }
+
+  loadSongs() {
+    this.api.getSongs().subscribe({
+      next: (songs) => { this.songs = songs; },
+      error: () => { this.errorMsg = 'No se pudieron cargar las canciones.'; }
+    });
+  }
+
+  // --- ACCIONES DE LISTAS ---
   selectPlaylist(id: number) {
     this.activePlaylistId = id;
   }
 
-  toggleFavorite(song: Song) {
-    song.isFavorite = !song.isFavorite;
+  createList() {
+    if (!this.newListName.trim()) return;
+    this.api.createList(this.newListName.trim()).subscribe({
+      next: (list) => {
+        this.playlists.push({ ...list, icon: '📋' });
+        this.newListName = '';
+        this.showNewListForm = false;
+      },
+      error: () => { this.errorMsg = 'No se pudo crear la lista.'; }
+    });
   }
 
   deletePlaylist(list: Playlist) {
     if (list.isDefault) {
-      alert('Error: No puedes borrar una lista por defecto.');
+      alert('No puedes borrar una lista por defecto.');
       return;
     }
     if (confirm(`¿Borrar la lista "${list.name}"?`)) {
-      this.playlists = this.playlists.filter(p => p.id !== list.id);
+      this.api.deleteList(list.id).subscribe({
+        next: () => {
+          this.playlists = this.playlists.filter(p => p.id !== list.id);
+          if (this.activePlaylistId === list.id) {
+            this.activePlaylistId = this.playlists[0]?.id ?? null;
+          }
+        },
+        error: (err) => { this.errorMsg = err.error?.error || 'No se pudo borrar la lista.'; }
+      });
     }
+  }
+
+  // --- REPRODUCCIÓN ---
+  playSong(song: Song) {
+    this.currentSongUrl = this.api.getPlayUrl(song.id);
+    this.currentSongTitle = song.title;
+    this.currentSongArtist = song.artist;
   }
 
   updateSpeed(event: Event) {
     const input = event.target as HTMLInputElement;
     this.playbackSpeed = parseFloat(input.value);
+  }
+
+  // --- FAVORITOS ---
+  toggleFavorite(song: Song) {
+    song.isFavorite = !song.isFavorite;
+  }
+
+  // --- SESIÓN ---
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    this.router.navigate(['/login']);
+  }
+
+  get currentUser(): string {
+    const raw = localStorage.getItem('user');
+    try { return JSON.parse(raw || '{}').name || 'Usuario'; }
+    catch { return 'Usuario'; }
   }
 }
