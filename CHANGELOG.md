@@ -63,6 +63,34 @@ Cómo cambiar la versión en el changelog:
 - **Autor:** eduartrob
 - **Issue:** #42
 
+#### Task #43 - Limpiar el backend de los archivos obsoletos
+- **Tipo:** Eliminado
+- **Detalle:** Reorganización del proyecto para eliminar archivos legacy y obsoletos del sistema anterior radicados en la raíz. Se eliminaron `app.py`, `server_old.py`, `upload_to_db.py` e `index.html`. Limpieza de directorios temporales y verificación de reglas de exclusión en `.gitignore` para mantener el orden y la limpieza del repositorio.
+- **Archivos tocados:** `app.py`, `server_old.py`, `upload_to_db.py`, `index.html`, `.gitignore`
+- **Autor:** sujey
+- **Issue:** #43
+
+#### Task #44 - Crear modelos camelCase para songs y backups
+- **Tipo:** Agregado
+- **Detalle:** Creación de modelos de datos (`songModel.py` y `backupModel.py`) bajo la convención camelCase. Implementación de métodos CRUD para la gestión de canciones (`getSongs`, `getSongById`, `createSong`, `deleteSong`) y un sistema de respaldos (`createBackup`, `restoreBackup`, `deleteBackup`) para asegurar la integridad de la información.
+- **Archivos tocados:** `backend/app/models/songModel.py`, `backend/app/models/backupModel.py`, `backend/app/models/__init__.py`
+- **Autor:** sujey
+- **Issue:** #44
+
+#### Task #64 - Controladores y Rutas de Autenticación (Auth)
+- **Tipo:** Agregado
+- **Detalle:** Implementación de la capa lógica de autenticación mediante el desarrollo de controladores y rutas protegidas con JWT y cifrado bcrypt. Inclusión de hashing de contraseñas, generación de tokens JWT, y creación automática de listas "Todas las canciones" y "Favoritas" al registrarse satisfactoriamente. Configuración de variables de entorno para seguridad de tokens.
+- **Archivos tocados:** `backend/requirements.txt`, `backend/config.py`, `backend/app/models/userModel.py`, `backend/app/models/listSongModel.py`, `backend/app/controllers/authController.py`, `backend/app/routes/authRoutes.py`, `backend/app/__init__.py`
+- **Autor:** sujey
+- **Issue:** #64
+
+#### Task #45 - Configurar Docker con 3 entornos
+- **Tipo:** Agregado
+- **Detalle:** Creación de configuración multi-entorno (dev, staging, prod) mediante archivos `docker-compose.yml`, `docker-compose.staging.yml` y `docker-compose.prod.yml`. Implementación de nuevo stack tecnológico: Backend Flask, Base de Datos PostgreSQL (reemplazando MySQL), almacenamiento FTP (vsftpd) y Nginx como proxy inverso para producción. Actualización de `.env.example` con variables de entorno específicas para DB, FTP y Flask.
+- **Archivos tocados:** `docker-compose.yml`, `docker-compose.staging.yml`, `docker-compose.prod.yml`, `.env.example`, `backend/config.py`
+- **Autor:** sujey
+- **Issue:** #45
+
 #### Task #06 - Sistema de versionado semántico
 - **Tipo:** Agregado
 - **Detalle:** Implementación de sistema de versionado semántico (SemVer). Creación de archivo `requirements.txt` con dependencias Python. Creación de archivo `VERSION` con versión actual. Nuevo endpoint `GET /api/version` para consultar versión. Documentación de versionado en README.
