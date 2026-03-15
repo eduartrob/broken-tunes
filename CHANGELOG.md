@@ -54,6 +54,13 @@ Cómo cambiar la versión en el changelog:
 > Agrega tu task aquí abajo siguiendo el formato. NO cambies el archivo `VERSION` todavía.
 > Cuando hagamos release, esta sección se convertirá en la próxima versión y actualizaremos `VERSION`.
 
+#### Task #65 - Controladores de Listas de Reproducción
+- **Tipo:** Agregado
+- **Detalle:** Implementación de controladores y rutas REST para la gestión de listas de reproducción con relación Muchos a Muchos (N:M). Soporta creación, eliminación (protegiendo listas default), consulta de detalles de lista y gestión de canciones (añadir/quitar) filtrado por usuario autenticado (JWT).
+- **Archivos tocados:** `backend/app/controllers/listSongController.py`, `backend/app/routes/listSongRoutes.py`, `backend/app/__init__.py`, `backend/app/models/listSongModel.py`
+- **Autor:** sujey
+- **Issue:** #65
+
 #### Configurar entornos Docker (Dev, Staging, Prod)
 - **Tipo:** Agregado
 - **Detalle:** Docker Compose con 3 entornos (dev, staging, prod): Flask, PostgreSQL y vsftpd. Archivos docker-compose.yml, docker-compose.staging.yml, docker-compose.prod.yml y .env.example.
@@ -118,6 +125,13 @@ Cómo cambiar la versión en el changelog:
 - **Archivos tocados:** `docker-compose.yml`, `docker-compose.staging.yml`, `docker-compose.prod.yml`, `.env.example`, `backend/config.py`
 - **Autor:** sujey
 - **Issue:** #45
+
+#### Task #65 - Controladores de Listas de Reproducción
+- **Tipo:** Agregado
+- **Detalle:** Implementación de controladores y rutas REST para la gestión de listas de reproducción con relación Muchos a Muchos (N:M). Soporta creación, eliminación (protegiendo listas default), consulta de detalles de lista y gestión de canciones (añadir/quitar) filtrado por usuario autenticado (JWT).
+- **Archivos tocados:** `backend/app/controllers/listSongController.py`, `backend/app/routes/listSongRoutes.py`, `backend/app/__init__.py`, `backend/app/models/listSongModel.py`
+- **Autor:** sujey
+- **Issue:** #65
 
 #### Task #06 - Sistema de versionado semántico
 - **Tipo:** Agregado
