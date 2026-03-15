@@ -32,6 +32,12 @@
 > **Comando:** `PYTHONPATH=backend python -m pytest backend/tests/ -v`  
 > **Ambiente:** Python 3.13.7, pytest-9.0.2, SQLite (testing), FTP Mock
 
+### Evidencia de Resumen Dashboard
+![Resumen de Pruebas 124/124](img/test_summary.png)
+
+### Evidencia de Terminal (Pytest)
+![Terminal Pytest Evidence](img/terminal_evidence.png)
+
 ```
 ============================= test session starts ==============================
 platform linux -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0
