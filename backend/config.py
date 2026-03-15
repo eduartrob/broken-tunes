@@ -9,33 +9,30 @@ load_dotenv()
 class Config:
     SECRET_KEY = os.getenv('FLASK_SECRET_KEY', 'change-me')
 
-    # PostgreSQL — URI para SQLAlchemy
-    DB_USER     = os.getenv('DB_USER', 'brokentunes')
-    DB_PASSWORD = os.getenv('DB_PASSWORD', 'brokentunes')
-    DB_HOST     = os.getenv('DB_HOST', 'localhost')
-    DB_PORT     = os.getenv('DB_PORT', '5432')
-    DB_NAME     = os.getenv('DB_NAME', 'broken_tunes')
+    POSTGRES_HOST     = os.getenv('POSTGRES_HOST', 'postgres')
+    POSTGRES_USER     = os.getenv('POSTGRES_USER')
+    POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD')
+    POSTGRES_DB       = os.getenv('POSTGRES_DB', 'broken_tunes')
 
     SQLALCHEMY_DATABASE_URI = (
-        f"postgresql://{os.getenv('DB_USER', 'brokentunes')}"
-        f":{os.getenv('DB_PASSWORD', 'brokentunes')}"
-        f"@{os.getenv('DB_HOST', 'localhost')}"
-        f":{os.getenv('DB_PORT', '5432')}"
-        f"/{os.getenv('DB_NAME', 'broken_tunes')}"
+        f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+        f"@{POSTGRES_HOST}:5432/{POSTGRES_DB}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # FTP
-    FTP_HOST = os.getenv('FTP_HOST', 'localhost')
-    FTP_USER = os.getenv('FTP_USER', 'ftpuser')
-    FTP_PASS = os.getenv('FTP_PASS', 'ftppass')
-    FTP_DIR  = os.getenv('FTP_DIR', '/songs')
+    FTP_HOST    = os.getenv('FTP_HOST', 'ftp')
+    FTP_USER    = os.getenv('FTP_USER', 'ftpuser')
+    FTP_PASS    = os.getenv('FTP_PASS', 'ftppass')
+    FTP_DIR     = os.getenv('FTP_DIR', '/songs')
 
-    # JWT
     JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'jwt-change-me')
 
-    DEBUG   = False
-    TESTING = False
+    # CORS: orígenes permitidos (separados por coma). En PROD/STAGING definir en .env
+    _origins = os.getenv('CORS_ORIGINS', 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173')
+    CORS_ORIGINS = [x.strip() for x in _origins.split(',') if x.strip()]
+
+    DEBUG       = False
+    TESTING     = False
 
 
 class DevelopmentConfig(Config):
