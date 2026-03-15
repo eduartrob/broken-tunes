@@ -13,6 +13,10 @@ venv/
 # Documentación local (no subir)
 docs/
 
+# Scripts de utilidad personal (no parte del proyecto)
+md_to_docx.py
+convert.py
+
 # Uploads
 uploads/
 
