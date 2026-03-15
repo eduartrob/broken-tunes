@@ -5,19 +5,14 @@ from flask import Blueprint, request, jsonify, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from flask_bcrypt import Bcrypt
 from app.controllers.authController import AuthController
-from app.models.userModel import UserModel
-from app.models.listSongModel import ListSongModel
+from app.models.userModel import User
+from app.models.listSongModel import ListSong
 
 authBp = Blueprint('auth', __name__, url_prefix='/api/auth')
 
 def get_auth_controller():
-    # Instanciamos los modelos y el controlador usando la DB del app actual
-    # Nota: bcrypt se importa desde el app o se usa el global si se prefiere
     from app import bcrypt
-    db = current_app.db
-    userModel = UserModel(db)
-    listSongModel = ListSongModel(db)
-    return AuthController(userModel, listSongModel, bcrypt)
+    return AuthController(User, ListSong, bcrypt)
 
 @authBp.route('/register', methods=['POST'])
 def register():

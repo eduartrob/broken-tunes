@@ -1,9 +1,9 @@
 # backend/app/controllers/listSongController.py
 # Controller: ListSong — gestión de listas (camelCase)
 
-from backend.app import db
-from backend.app.models.listSongModel import ListSong, ListSongDetail
-from backend.app.models.songModel import Song
+from app import db
+from app.models.listSongModel import ListSong, ListSongDetail
+from app.models.songModel import Song
 
 class ListSongController:
     """

@@ -47,10 +47,15 @@ class ProductionConfig(Config):
     DEBUG   = False
     TESTING = False
 
+class TestingConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
+    WTF_CSRF_ENABLED = False
 
 config = {
     'dev':     DevelopmentConfig,
     'staging': StagingConfig,
     'prod':    ProductionConfig,
+    'test':    TestingConfig,
     'default': DevelopmentConfig
 }

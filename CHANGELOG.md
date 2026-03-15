@@ -52,6 +52,13 @@ Cómo cambiar la versión en el changelog:
 
 > **📝 INSTRUCCIONES PARA EL EQUIPO:**
 
+#### Task #49 - Framework de Pruebas de Regresión Integradas
+- **Tipo:** Agregado
+- **Detalle:** Desarrollo del armazón base para pruebas de regresión automáticas en el backend usando Pytest y SQLite en memoria (`sqlite:///:memory:`). Creación de fixtures globales en `conftest.py` y mitigación de problemas de ruta de paquetes para garantizar la integridad de la base MVC y del comportamiento de listado de canciones.
+- **Archivos tocados:** `backend/tests/conftest.py`, `backend/tests/regression/test_base.py`, `backend/pytest.ini`, `backend/requirements.txt`, refactorización de imports en archivos de la app.
+- **Autor:** eduartrob / sujey
+- **Issue:** #49
+
 #### Implementar Healthchecks para Contenedores Docker
 - **Tipo:** Mejora
 - **Detalle:** Se añadieron bloques `healthcheck` a los servicios de Flask, Postgres y FTP en todos los archivos `docker-compose*.yml` (`pg_isready` para DB, `nc` para FTP y `curl /api/health` para Flask) asegurando mayor fiabilidad y que no fallen en cascada.

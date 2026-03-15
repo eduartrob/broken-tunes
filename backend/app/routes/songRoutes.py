@@ -2,10 +2,10 @@
 # Rutas: /api/songs (listar, subir, borrar, stream)
 
 from flask import Blueprint, request, jsonify, Response, current_app
-from backend.app import db
-from backend.app.models.songModel import Song
-from backend.app.controllers.songController import SongController
-from backend.app.services.ftpService import FtpService
+from app import db
+from app.models.songModel import Song
+from app.controllers.songController import SongController
+from app.services.ftpService import FtpService
 
 songBp = Blueprint('songs', __name__, url_prefix='/api/songs')
 

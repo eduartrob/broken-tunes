@@ -15,3 +15,7 @@ flask-migrate
 flask-jwt-extended
 flask-bcrypt
 bcrypt
+
+# Pruebas
+pytest
+pytest-flask

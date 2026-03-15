@@ -3,7 +3,7 @@
 # Uso: python backend/run.py
 
 import os
-from backend.app import createApp
+from app import createApp
 
 env = os.getenv('FLASK_ENV', 'dev')
 app = createApp(env)

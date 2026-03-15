@@ -1,7 +1,7 @@
 # backend/app/models/songModel.py
 # Modelo: song — SQLAlchemy (camelCase)
 
-from backend.app import db
+from app import db
 from datetime import datetime
 
 
