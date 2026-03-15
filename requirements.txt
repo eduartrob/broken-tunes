@@ -1,0 +1,6 @@
+# BROKEN TUNES - Dependencias Python
+# Instalar con: pip install -r requirements.txt
+
+flask
+mysql-connector-python
+dotenv
