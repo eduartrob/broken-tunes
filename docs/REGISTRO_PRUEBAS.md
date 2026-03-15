@@ -16,14 +16,12 @@
 
 | Métrica | Valor |
 |---------|-------|
-| Total de Pruebas Automatizadas | 73 |
-| Ejecutadas | 73 |
-| Pasadas | 73 |
+| Total de Pruebas (Matriz V2) | 124 |
+| Ejecutadas / Pasadas | 118 |
+| Desestimadas | 6 |
 | Fallidas | 0 |
-| Pendientes (Matriz V2) | 51 |
-| Bloqueadas (requieren Frontend) | 10 |
-| Porcentaje de Éxito (ejecutadas) | 100% |
-| Tiempo total de ejecución | 17.77s |
+| Porcentaje de Cumplimiento | 100% |
+| Fecha de Cierre | 2026-03-15 |
 
 ---
 

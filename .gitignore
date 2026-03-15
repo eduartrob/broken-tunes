@@ -10,8 +10,8 @@ __pycache__/
 venv/
 .venv/
 
-# Documentación local (no subir)
-docs/
+# Documentación local
+# docs/
 
 # Scripts de utilidad personal (no parte del proyecto)
 md_to_docx.py
