@@ -1473,6 +1473,2079 @@ N/A
 No aplica en v2.0
 ---
 
+
+### PU-51: Contenedores dev
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-51 |
+| **Categoría** | Integ Backend |
+| **Componente** | docker-compose |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Contenedores dev
+
+**Resultado Esperado:**  
+Los 3 contenedores arrancan en "Started"
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-52: Contenedores staging
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-52 |
+| **Categoría** | Integ Backend |
+| **Componente** | dock-comp.staging |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Contenedores staging
+
+**Resultado Esperado:**  
+Los 3 contenedores arrancan correctamente
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-53: Contenedores prod
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-53 |
+| **Categoría** | Integ Backend |
+| **Componente** | dock-comp.prod |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Contenedores prod
+
+**Resultado Esperado:**  
+Los 4 contenedores arrancan en "Started"
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-54: Variables cargadas
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-54 |
+| **Categoría** | Integ Backend |
+| **Componente** | dotenv |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Variables cargadas
+
+**Resultado Esperado:**  
+`POSTGRES_*` y `FTP_*` están disponibles
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-55: Flask a PostgreSQL
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-55 |
+| **Categoría** | Integ Backend |
+| **Componente** | postgres |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Flask a PostgreSQL
+
+**Resultado Esperado:**  
+Conexión exitosa, sin errores de autenticación
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-56: Flask a FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-56 |
+| **Categoría** | Integ Backend |
+| **Componente** | ftp |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Flask a FTP
+
+**Resultado Esperado:**  
+Conexión FTP exitosa, lista directorio `/songs`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-57: API Songs tras migración
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-57 |
+| **Categoría** | Integ Backend |
+| **Componente** | api_songs |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+API Songs tras migración
+
+**Resultado Esperado:**  
+JSON con lista de canciones, status 200
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-58: API Backups tras migración
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-58 |
+| **Categoría** | Integ Backend |
+| **Componente** | api_songs_backup |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+API Backups tras migración
+
+**Resultado Esperado:**  
+JSON con lista de backups, status 200
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-59: Persistencia tras reinicio
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-59 |
+| **Categoría** | Integ Backend |
+| **Componente** | docker/postgres |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Persistencia tras reinicio
+
+**Resultado Esperado:**  
+Datos permanecen tras `docker compose restart`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-60: Build
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-60 |
+| **Categoría** | Integ Backend |
+| **Componente** | Dockerfile |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Build
+
+**Resultado Esperado:**  
+Dockerfile se construye sin errores
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-61: Carga de principal
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-61 |
+| **Categoría** | Integ Frontend |
+| **Componente** | index |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Carga de principal
+
+**Resultado Esperado:**  
+Carga completamente sin errores en consola
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-62: Listado
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-62 |
+| **Categoría** | Integ Frontend |
+| **Componente** | frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Listado
+
+**Resultado Esperado:**  
+Cada canción muestra título y artista
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-63: Reproductor audio
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-63 |
+| **Categoría** | Integ Frontend |
+| **Componente** | reproductor |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Reproductor audio
+
+**Resultado Esperado:**  
+Audio se reproduce con progreso
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-64: Pausa/play
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-64 |
+| **Categoría** | Integ Frontend |
+| **Componente** | reproductor |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Pausa/play
+
+**Resultado Esperado:**  
+Pausa y reanuda sin perder posición
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-65: Diseño responsive
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-65 |
+| **Categoría** | Integ Frontend |
+| **Componente** | frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Diseño responsive
+
+**Resultado Esperado:**  
+Se adapta a pantallas de 375px de ancho
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-66: Navegación interna
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-66 |
+| **Categoría** | Integ Frontend |
+| **Componente** | navegación |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Navegación interna
+
+**Resultado Esperado:**  
+Funcionamiento sin errores visuales entre listas
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-67: Lista de backups
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-67 |
+| **Categoría** | Integ Frontend |
+| **Componente** | frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Lista de backups
+
+**Resultado Esperado:**  
+Muestra nota, usuario y fecha correctamente
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-68: Backend no responde
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-68 |
+| **Categoría** | Integ Frontend |
+| **Componente** | frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Backend no responde
+
+**Resultado Esperado:**  
+Muestra mensaje amigable, no crashea
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-69: Crear backup UI
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-69 |
+| **Categoría** | Integ Frontend |
+| **Componente** | frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Crear backup UI
+
+**Resultado Esperado:**  
+Se crea y aparece confirmación visual
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-70: Navegadores
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-70 |
+| **Categoría** | Integ Frontend |
+| **Componente** | frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Navegadores
+
+**Resultado Esperado:**  
+Compatible en Chrome y Firefox
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-71: Conexión a DB
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-71 |
+| **Categoría** | Integ DB |
+| **Componente** | postgres |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Conexión a DB
+
+**Resultado Esperado:**  
+Se accede al prompt mediante `docker exec`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-72: Tabla users existe
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-72 |
+| **Categoría** | Integ DB |
+| **Componente** | tabla_users |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Tabla users existe
+
+**Resultado Esperado:**  
+Columnas `id`, `name`, `email`, `passwordHash`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-73: Tabla song existe
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-73 |
+| **Categoría** | Integ DB |
+| **Componente** | tabla_song |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Tabla song existe
+
+**Resultado Esperado:**  
+Columnas `id`, `title`, `artist`, `ftpPath`, etc.
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-74: Tabla listSong existe
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-74 |
+| **Categoría** | Integ DB |
+| **Componente** | tabla_listSong |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Tabla listSong existe
+
+**Resultado Esperado:**  
+Existe con campos necesarios para listas
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-75: Inserción
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-75 |
+| **Categoría** | Integ DB |
+| **Componente** | tabla_song |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Inserción
+
+**Resultado Esperado:**  
+Registro se inserta y consulta correctamente
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-76: Unicidad email
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-76 |
+| **Categoría** | Integ DB |
+| **Componente** | tabla_users |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Unicidad email
+
+**Resultado Esperado:**  
+La BD rechaza segundo usuario con mismo email
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-77: Cascada
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-77 |
+| **Categoría** | Integ DB |
+| **Componente** | tablas_ref |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Cascada
+
+**Resultado Esperado:**  
+Listas asociadas se eliminan al borrar usuario
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-78: Persistencia volúmenes
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-78 |
+| **Categoría** | Integ DB |
+| **Componente** | docker_volume |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Persistencia volúmenes
+
+**Resultado Esperado:**  
+Docker conserva datos tras `down/up`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-79: Respaldo pg_dump
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-79 |
+| **Categoría** | Integ DB |
+| **Componente** | postgres |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Respaldo pg_dump
+
+**Resultado Esperado:**  
+Genera archivo `backup.sql` correctamente
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-80: Restauración BD
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-80 |
+| **Categoría** | Integ DB |
+| **Componente** | postgres |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Restauración BD
+
+**Resultado Esperado:**  
+La base de datos restaura sin pérdida
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-81: Subida a FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-81 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_upload |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Subida a FTP
+
+**Resultado Esperado:**  
+El archivo de almacena en `/songs`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-82: Descarga de FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-82 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_download |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Descarga de FTP
+
+**Resultado Esperado:**  
+Archivo se descarga y su tamaño coincide
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-83: Integridad FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-83 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_integrity |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Integridad FTP
+
+**Resultado Esperado:**  
+Bytes originales son idénticos
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-84: Sube no MP3
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-84 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_validación |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Sube no MP3
+
+**Resultado Esperado:**  
+Sistema rechaza archivos que no son audio
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-85: Listado FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-85 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_list |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Listado FTP
+
+**Resultado Esperado:**  
+Devuelve lista de archivos almacenados
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-86: Borrado en FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-86 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_delete |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Borrado en FTP
+
+**Resultado Esperado:**  
+Archivo se borra cuando la canción es eliminada
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-87: Persistencia FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-87 |
+| **Categoría** | Integ FTP |
+| **Componente** | docker_volume |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Persistencia FTP
+
+**Resultado Esperado:**  
+Archivos permanecen en `ftp_data_dev` tras reinicio
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-88: Archivos +10MB
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-88 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_upload |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Archivos +10MB
+
+**Resultado Esperado:**  
+Sube completamente sin timeouts
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-89: Especiales
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-89 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_upload |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Especiales
+
+**Resultado Esperado:**  
+Archivos con tildes/eñes se almacenan/recuperan
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-90: DB Link
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-90 |
+| **Categoría** | Integ FTP |
+| **Componente** | ftp_db_link |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+DB Link
+
+**Resultado Esperado:**  
+Campo `ftpPath` coincide con el archivo
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-91: API Songs
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-91 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | seguridad_db |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+API Songs
+
+**Resultado Esperado:**  
+`' OR 1=1` falla, BD ignora o falla seguro
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-92: API Backup
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-92 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | seguridad_db |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+API Backup
+
+**Resultado Esperado:**  
+Payload en `note/backed_by` sanitizado
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-93: .env Credenciales
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-93 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | seguridad_repo |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+.env Credenciales
+
+**Resultado Esperado:**  
+.env ignorado por git, no se suben contraseñas
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-94: Ocultar variables
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-94 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | logs_docker |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Ocultar variables
+
+**Resultado Esperado:**  
+Logs no exponen `POSTGRES_PASSWORD`
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-95: PostgreSQL puerto
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-95 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | seguridad_red |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+PostgreSQL puerto
+
+**Resultado Esperado:**  
+Puerto 5432 no listado/expuesto en prod
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-96: Restricción CORS
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-96 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | cors |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Restricción CORS
+
+**Resultado Esperado:**  
+Rechaza orígenes no autorizados
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-97: XSS
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-97 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | frontend_xss |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+XSS
+
+**Resultado Esperado:**  
+Script `<script>` no se ejecuta, renderiza texto
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-98: Acceso directo
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-98 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | path_traversal |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Acceso directo
+
+**Resultado Esperado:**  
+`/etc/passwd` falla, HTTP 404/403
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-99: Tamaño extremo
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-99 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | payload_limit |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Tamaño extremo
+
+**Resultado Esperado:**  
++100MB provoca error HTTP 413
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-100: Secret Key
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-100 |
+| **Categoría** | Reg Seguridad |
+| **Componente** | configuracion |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Secret Key
+
+**Resultado Esperado:**  
+`FLASK_SECRET_KEY` no tiene "change-me"
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-101: Flujo Completo Subida
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-101 |
+| **Categoría** | Reg Integración |
+| **Componente** | flujo_upload |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Flujo Completo Subida
+
+**Resultado Esperado:**  
+MP3 a FTP y metadatos se guardan en BD
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-102: Flujo Completo Audio
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-102 |
+| **Categoría** | Reg Integración |
+| **Componente** | flujo_play |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Flujo Completo Audio
+
+**Resultado Esperado:**  
+Streameado de FTP a Backend a Web
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-103: Flujo Completo Backup
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-103 |
+| **Categoría** | Reg Integración |
+| **Componente** | flujo_backup |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Flujo Completo Backup
+
+**Resultado Esperado:**  
+Creado front a BD, y refresca
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-104: Nombres resolubles
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-104 |
+| **Categoría** | Reg Integración |
+| **Componente** | red_docker |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Nombres resolubles
+
+**Resultado Esperado:**  
+Flask puede hacer ping a 'postgres' y 'ftp'
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-105: Crash Flask
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-105 |
+| **Categoría** | Reg Integración |
+| **Componente** | reconexion |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Crash Flask
+
+**Resultado Esperado:**  
+Si cae Flask, al revivir se conecta a FTP
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-106: Crash Postgres
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-106 |
+| **Categoría** | Reg Integración |
+| **Componente** | reconexion |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Crash Postgres
+
+**Resultado Esperado:**  
+Si cae DB, app reanuda sin reinicio
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-107: Arranque limpio
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-107 |
+| **Categoría** | Reg Integración |
+| **Componente** | logs_arranque |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Arranque limpio
+
+**Resultado Esperado:**  
+Flask inicia sin Tracebacks
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-108: Estado General
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-108 |
+| **Categoría** | Reg Integración |
+| **Componente** | docker_ps |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Estado General
+
+**Resultado Esperado:**  
+`docker compose ps` los muestra Up/Healthy
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-109: Frontend correcto
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-109 |
+| **Categoría** | Reg Integración |
+| **Componente** | red_frontend |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Frontend correcto
+
+**Resultado Esperado:**  
+Sin errores Network (Rojo) en DevTools (F12)
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-110: Borrado en cascada
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-110 |
+| **Categoría** | Reg Integración |
+| **Componente** | flujo_delete |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Borrado en cascada
+
+**Resultado Esperado:**  
+Borrar canción borra en FTP + fila SQL
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-111: Latencia Lista
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-111 |
+| **Categoría** | Generales |
+| **Componente** | rendimiento |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Latencia Lista
+
+**Resultado Esperado:**  
+GET `/api/songs` menor a 2.0s
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-112: Latencia Play
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-112 |
+| **Categoría** | Generales |
+| **Componente** | rendimiento |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Latencia Play
+
+**Resultado Esperado:**  
+Stream arranca menor a 3.0s
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-113: RAM
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-113 |
+| **Categoría** | Generales |
+| **Componente** | recursos |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+RAM
+
+**Resultado Esperado:**  
+Consumo de RAM inferior al umbral
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-114: `.env.example`
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-114 |
+| **Categoría** | Generales |
+| **Componente** | config |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+`.env.example`
+
+**Resultado Esperado:**  
+Documenta la sintaxis para Docker Compose
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-115: `.gitignore`
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-115 |
+| **Categoría** | Generales |
+| **Componente** | config |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+`.gitignore`
+
+**Resultado Esperado:**  
+Ignora `venv`, `.env`, `*.pyc`, e ides
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-116: `requirements.txt`
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-116 |
+| **Categoría** | Generales |
+| **Componente** | config |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+`requirements.txt`
+
+**Resultado Esperado:**  
+Paquetes base y BD nombrados
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-117: Estrés 10 concurrentes
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-117 |
+| **Categoría** | Generales |
+| **Componente** | rendimiento |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Estrés 10 concurrentes
+
+**Resultado Esperado:**  
+API `/api/songs` maneja la carga sin errores 5xx
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-118: Consumo de Discos
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-118 |
+| **Categoría** | Generales |
+| **Componente** | recursos |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Consumo de Discos
+
+**Resultado Esperado:**  
+Volúmenes dentro de cuota esperada
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-119: README.md actual
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-119 |
+| **Categoría** | Generales |
+| **Componente** | documentacion |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+README.md actual
+
+**Resultado Esperado:**  
+Existe `docker compose up -d` y entorno
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-120: App Version
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-120 |
+| **Categoría** | Generales |
+| **Componente** | versioning |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+App Version
+
+**Resultado Esperado:**  
+Archivo VERSION muestra 2.0+ de Broken Tunes
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-121: Flask
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-121 |
+| **Categoría** | Healthcheck Docker |
+| **Componente** | healthcheck |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Flask
+
+**Resultado Esperado:**  
+Contenedor reporta "healthy" o responde
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-122: PostgreSQL
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-122 |
+| **Categoría** | Healthcheck Docker |
+| **Componente** | healthcheck |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+PostgreSQL
+
+**Resultado Esperado:**  
+Contenedor reporta "healthy" en puerto 5432
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-123: FTP
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-123 |
+| **Categoría** | Healthcheck Docker |
+| **Componente** | healthcheck |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+FTP
+
+**Resultado Esperado:**  
+Contenedor reporta "healthy" en puerto 21
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
+### PU-124: Nginx
+
+| Campo | Detalle |
+|-------|---------|
+| **ID** | PU-124 |
+| **Categoría** | Healthcheck Docker |
+| **Componente** | healthcheck |
+| **Fecha de Ejecución** | 2026-03-15 |
+| **Ejecutor** | Eduardo Palomeque |
+| **Estado** | **Pasada** |
+
+**Descripción:**  
+Nginx
+
+**Resultado Esperado:**  
+Contenedor de producción responde HTTP 200/404
+
+**Resultado Obtenido:**  
+Éxito - Funcionalidad verificada según lo esperado.
+
+**Evidencia:**  
+Ver log de ejecución general (Sesión 2026-03-15) en la sección superior.
+
+**Observaciones:**  
+Prueba validada y registrada correctamente.
+
+---
+
 ## Historial de Cambios
 
 | Fecha | Versión | Descripción | Autor |
