@@ -9,6 +9,7 @@
 | **Fecha de Inicio** | 2026-02-05 |
 | **Última Actualización** | 2026-03-15 |
 | **Responsable** | Eduardo Palomeque / Equipo F |
+| **Versión** | 2.0 |
 
 ---
 
@@ -1523,6 +1524,7 @@ Crea archivo en `/tmp`, lo sirve
 | Fecha | Versión | Descripción | Autor |
 |-------|---------|-------------|-------|
 | 2026-02-05 | 1.0 | Creación del documento | Equipo F |
+| 2026-03-15 | 2.0 | Entrega final con 124 pruebas | Eduardo Palomeque |
 
 ---
 
