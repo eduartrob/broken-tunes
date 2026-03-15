@@ -12,13 +12,24 @@ class UserModel:
         self.db = db
 
     def createUser(self, name, email, passwordHash):
-        pass  # TODO: implementar
+        with self.db.cursor() as cur:
+            cur.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (%s, %s, %s) RETURNING id",
+                (name, email, passwordHash)
+            )
+            userId = cur.fetchone()[0]
+            self.db.commit()
+            return userId
 
     def getUserByEmail(self, email):
-        pass  # TODO: implementar
+        with self.db.cursor() as cur:
+            cur.execute("SELECT id, name, email, password_hash FROM users WHERE email = %s", (email,))
+            return cur.fetchone()
 
     def getUserById(self, userId):
-        pass  # TODO: implementar
+        with self.db.cursor() as cur:
+            cur.execute("SELECT id, name, email FROM users WHERE id = %s", (userId,))
+            return cur.fetchone()
 
     def setResetToken(self, userId, token, expiry):
         pass  # TODO: implementar

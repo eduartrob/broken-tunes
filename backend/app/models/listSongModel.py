@@ -15,7 +15,12 @@ class ListSongModel:
         self.db = db
 
     def createDefaultLists(self, userId):
-        pass  # TODO: crear "Todas las canciones" y "Favoritas"
+        with self.db.cursor() as cur:
+            cur.execute(
+                "INSERT INTO listSong (userId, name, isDefault) VALUES (%s, %s, %s), (%s, %s, %s)",
+                (userId, "Todas las canciones", True, userId, "Favoritas", True)
+            )
+            self.db.commit()
 
     def getListsByUser(self, userId):
         pass  # TODO: implementar
