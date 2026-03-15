@@ -1,40 +1,47 @@
 # backend/app/__init__.py
-# Inicialización de la aplicación Flask
+# Inicialización de la aplicación Flask con SQLAlchemy, Flask-Migrate, Bcrypt y JWT
 
 import os
-import psycopg2
 from flask import Flask
-from flask_bcrypt import Bcrypt
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 from flask_jwt_extended import JWTManager
+from flask_bcrypt import Bcrypt
+from flask_cors import CORS
 from config import config
 
-bcrypt = Bcrypt()
+db = SQLAlchemy()
+migrate = Migrate()
 jwt = JWTManager()
+bcrypt = Bcrypt()
 
-def create_app(config_name='default'):
+# Ruta de migraciones dentro de backend/
+MIGRATIONS_DIR = os.path.join(os.path.dirname(__file__), '..', 'migrations')
+
+def createApp(env='default'):
     app = Flask(__name__)
-    app.config.from_object(config[config_name])
+    app.config.from_object(config[env])
+
+    # CORS: permitir peticiones desde el frontend
+    CORS(app, origins=app.config['CORS_ORIGINS'], supports_credentials=True,
+         allow_headers=['Content-Type', 'Authorization'], methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
 
     # Inicializar extensiones
-    bcrypt.init_app(app)
+    db.init_app(app)
+    migrate.init_app(app, db, directory=MIGRATIONS_DIR)
     jwt.init_app(app)
+    bcrypt.init_app(app)
 
-    # Configurar base de datos (Psycopg2)
-    # En una aplicación real se usaría un pool de conexiones
-    db_conn = psycopg2.connect(
-        host=app.config['POSTGRES_HOST'],
-        user=app.config['POSTGRES_USER'],
-        password=app.config['POSTGRES_PASSWORD'],
-        database=app.config['POSTGRES_DB']
-    )
-    app.db = db_conn
+    # Importar modelos
+    from .models import userModel, songModel, listSongModel  # noqa: F401
 
     # Registrar Blueprints
     from .routes.authRoutes import authBp
+    from .routes.songRoutes import songBp
+    from .routes.listSongRoutes import listSongBp
+
     app.register_blueprint(authBp)
-    
-    # Podríamos registrar otros blueprints aquí:
-    # from .routes.songRoutes import songBp
-    # app.register_blueprint(songBp)
+    app.register_blueprint(songBp)
+    app.register_blueprint(listSongBp)
 
     return app

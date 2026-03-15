@@ -1,4 +1,3 @@
-# backend/Dockerfile
 # Imagen base de Python ligera
 FROM python:3.11-slim
 

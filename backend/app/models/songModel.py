@@ -1,26 +1,29 @@
 # backend/app/models/songModel.py
-# Modelo: song — CRUD de canciones (camelCase)
-# Tablas: song
+# Modelo: song — SQLAlchemy (camelCase)
 
-class SongModel:
-    """
-    Operaciones de base de datos para la tabla song.
-    El archivo MP3 se almacena en el servidor FTP.
-    Aquí solo se guardan metadatos + ftpPath.
-    Convención: camelCase para nombres de métodos y variables.
-    """
+from backend.app import db
+from datetime import datetime
 
-    def __init__(self, db):
-        self.db = db
 
-    def getAllSongs(self):
-        pass  # TODO: implementar
+class Song(db.Model):
+    __tablename__ = 'song'
 
-    def getSongById(self, songId):
-        pass  # TODO: implementar
+    id         = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    title      = db.Column(db.String(255), nullable=False)
+    artist     = db.Column(db.String(255), nullable=False)
+    ftpPath    = db.Column(db.String(500), nullable=False)
+    fileSizeKb = db.Column(db.Integer, nullable=True)
+    createdAt  = db.Column(db.DateTime, default=datetime.utcnow)
 
-    def createSong(self, title, artist, ftpPath, fileSizeKb=None):
-        pass  # TODO: implementar
+    # Relación inversa con listSongDetail
+    lists = db.relationship('ListSongDetail', backref='song', cascade='all, delete-orphan', lazy=True)
 
-    def deleteSong(self, songId):
-        pass  # TODO: implementar
+    def toDict(self):
+        return {
+            'id':         self.id,
+            'title':      self.title,
+            'artist':     self.artist,
+            'ftpPath':    self.ftpPath,
+            'fileSizeKb': self.fileSizeKb,
+            'createdAt':  self.createdAt.isoformat() if self.createdAt else None
+        }
