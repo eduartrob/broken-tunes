@@ -4,11 +4,13 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.controllers.listSongController import ListSongController
+from app import cache
 
 listSongBp = Blueprint('lists', __name__, url_prefix='/api/lists')
 
 @listSongBp.route('/', methods=['GET'])
 @jwt_required()
+@cache.cached(timeout=60, query_string=True)
 def getLists():
     userId = get_jwt_identity()
     response, status = ListSongController.getUserLists(userId)

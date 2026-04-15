@@ -19,3 +19,4 @@ bcrypt
 # Pruebas
 pytest
 pytest-flask
+flask-caching

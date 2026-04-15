@@ -27,3 +27,14 @@ def health():
             'database': 'disconnected',
             'detail': str(e)
         }), 503
+
+@healthBp.route('/ping', methods=['GET'])
+def ping():
+    """
+    Endpoint ultra-ligero para medir latencia de red (RTT).
+    """
+    import time
+    return jsonify({
+        'status': 'pong',
+        'timestamp': time.time()
+    }), 200
