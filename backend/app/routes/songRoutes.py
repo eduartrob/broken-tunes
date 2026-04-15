@@ -45,6 +45,7 @@ def uploadSong():
         ctrl = getSongController()
         fileData = file.read()
         song = ctrl.uploadSong(title, artist, fileData, file.filename)
+        cache.clear() # Invalidar caché para reflejar la nueva canción
         return jsonify(song), 201
     except ValueError as e:
         return jsonify({'error': str(e)}), 400
@@ -57,6 +58,7 @@ def deleteSong(songId):
     try:
         ctrl = getSongController()
         ctrl.deleteSong(songId)
+        cache.clear() # Invalidar caché para reflejar la eliminación
         return jsonify({'message': 'Canción eliminada'}), 200
     except LookupError as e:
         return jsonify({'error': str(e)}), 404
