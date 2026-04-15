@@ -60,6 +60,7 @@ export class LayoutComponent implements OnInit {
     });
   }
 
+
   // --- ACCIONES DE LISTAS ---
   selectPlaylist(id: number) {
     this.activePlaylistId = id;

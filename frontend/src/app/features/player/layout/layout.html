@@ -66,26 +66,6 @@
 
   <aside class="right-panel">
     
-    <div class="panel-card backups-card">
-      <div class="card-header">
-        <h3>Backups</h3>
-        <small>Copias guardadas</small>
-      </div>
-      <div class="backup-list">
-        <div class="backup-item" *ngFor="let backup of backups">
-          <div class="b-art">⌁</div>
-          <div class="b-meta">
-            <div class="b-title">[B{{backup.id}}] {{backup.title}}</div>
-            <div class="b-date">{{backup.backed_up_at}}</div>
-          </div>
-          <div class="b-actions">
-            <button class="btn-icon" title="Restaurar">↺</button>
-            <button class="btn-icon delete" title="Borrar">✕</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="panel-card speed-card">
       <div class="speed-header">
         <div>

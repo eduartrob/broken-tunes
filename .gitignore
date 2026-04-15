@@ -3,12 +3,19 @@
 .env.local
 .env.production
 
+# Node / Angular
+node_modules/
+.angular/
+dist/
+*.log
+
 # Python
 __pycache__/
 *.pyc
 *.pyo
 venv/
 .venv/
+.pytest_cache/
 
 # Documentación local
 # docs/
