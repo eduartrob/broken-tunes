@@ -2,7 +2,7 @@
 # Rutas: /api/songs (listar, subir, borrar, stream)
 
 from flask import Blueprint, request, jsonify, Response, current_app
-from app import db
+from app import db, cache
 from app.models.songModel import Song
 from app.controllers.songController import SongController
 from app.services.ftpService import FtpService
@@ -22,6 +22,7 @@ def getSongController():
 
 
 @songBp.route('/', methods=['GET'])
+@cache.cached(timeout=60)
 def getAllSongs():
     try:
         ctrl = getSongController()

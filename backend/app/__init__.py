@@ -8,12 +8,14 @@ from flask_migrate import Migrate
 from flask_jwt_extended import JWTManager
 from flask_bcrypt import Bcrypt
 from flask_cors import CORS
+from flask_caching import Cache
 from config import config
 
 db = SQLAlchemy()
 migrate = Migrate()
 jwt = JWTManager()
 bcrypt = Bcrypt()
+cache = Cache()
 
 # Ruta de migraciones dentro de backend/
 MIGRATIONS_DIR = os.path.join(os.path.dirname(__file__), '..', 'migrations')
@@ -31,6 +33,7 @@ def createApp(env='default'):
     migrate.init_app(app, db, directory=MIGRATIONS_DIR)
     jwt.init_app(app)
     bcrypt.init_app(app)
+    cache.init_app(app, config={'CACHE_TYPE': 'SimpleCache', 'CACHE_DEFAULT_TIMEOUT': 300})
 
     # Importar modelos
     from .models import userModel, songModel, listSongModel  # noqa: F401

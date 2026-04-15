@@ -140,6 +140,25 @@ services:
       - staging
     logging: *default-logging
 
+  # ---- Reverse Proxy (Gateway) ----
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: broken_tunes_proxy
+    ports:
+      - "80:80"
+    depends_on:
+      flask:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles:
+      - development
+      - staging
+    logging: *default-logging
+
 volumes:
   postgres_data:
   ftp_data:
