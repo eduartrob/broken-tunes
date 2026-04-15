@@ -93,6 +93,14 @@
     </div>
     
     <div class="player-right">
+      <div class="performance-metrics" *ngIf="latency !== null">
+        <span class="latency-indicator" [ngClass]="{
+          'lat-good': latency < 100,
+          'lat-fair': latency >= 100 && latency < 300,
+          'lat-bad': latency >= 300
+        }">●</span>
+        <span class="muted-text" style="font-size: 0.8rem; margin-right: 15px;">Latencia: {{ latency }}ms</span>
+      </div>
       <span class="muted-text" style="font-size: 0.8rem;">Velocidad: {{ playbackSpeed | number:'1.1-1' }}x</span>
     </div>
   </footer>

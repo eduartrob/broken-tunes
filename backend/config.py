@@ -53,9 +53,10 @@ class TestingConfig(Config):
     WTF_CSRF_ENABLED = False
 
 config = {
-    'dev':     DevelopmentConfig,
-    'staging': StagingConfig,
-    'prod':    ProductionConfig,
-    'test':    TestingConfig,
-    'default': DevelopmentConfig
+    'dev':         DevelopmentConfig,
+    'development': DevelopmentConfig,
+    'staging':     StagingConfig,
+    'prod':        ProductionConfig,
+    'test':        TestingConfig,
+    'default':     DevelopmentConfig
 }

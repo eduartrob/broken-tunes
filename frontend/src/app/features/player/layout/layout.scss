@@ -180,5 +180,23 @@
   }
 
   .player-center { flex: 1; display: flex; justify-content: center; }
-  .player-right { width: 30%; display: flex; justify-content: flex-end; }
+  .player-right { 
+    width: 30%; 
+    display: flex; 
+    justify-content: flex-end; 
+    align-items: center;
+
+    .performance-metrics {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      .latency-indicator {
+        font-size: 0.6rem;
+        &.lat-good { color: #00ff00; text-shadow: 0 0 5px #00ff00; }
+        &.lat-fair { color: #ffff00; text-shadow: 0 0 5px #ffff00; }
+        &.lat-bad  { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+      }
+    }
+  }
 }

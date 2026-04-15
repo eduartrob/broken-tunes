@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { ApiService, Song, Playlist } from '../../../services/api.service';
+import { PerformanceService } from '../../../services/performance.service';
+import { Subscription, interval } from 'rxjs';
 
 @Component({
   selector: 'app-layout',
@@ -24,8 +26,16 @@ export class LayoutComponent implements OnInit {
   showNewListForm = false;
   loading = false;
   errorMsg = '';
+  
+  // Métricas de latencia
+  latency: number | null = null;
+  private latencySub?: Subscription;
 
-  constructor(private api: ApiService, private router: Router) {}
+  constructor(
+    private api: ApiService, 
+    private router: Router,
+    private performance: PerformanceService
+  ) {}
 
   ngOnInit() {
     const token = localStorage.getItem('token');
@@ -35,6 +45,30 @@ export class LayoutComponent implements OnInit {
     }
     this.loadLists();
     this.loadSongs();
+    this.initLatencyMonitoring();
+  }
+
+  ngOnDestroy() {
+    this.latencySub?.unsubscribe();
+  }
+
+  // --- MONITOREO DE RENDIMIENTO ---
+  initLatencyMonitoring() {
+    // Medir inmediatamente
+    this.performance.measureLatency().subscribe();
+
+    // Medir cada 30 segundos
+    this.latencySub = interval(30000).subscribe(() => {
+      this.performance.measureLatency().subscribe({
+        next: (rtt) => console.log(`Latency recorded: ${rtt}ms`),
+        error: () => console.warn('Could not reach ping endpoint')
+      });
+    });
+
+    // Suscribirse a los cambios para la UI
+    this.performance.lastLatency$.subscribe(record => {
+      if (record) this.latency = record.rtt;
+    });
   }
 
   // --- CARGA DE DATOS ---
