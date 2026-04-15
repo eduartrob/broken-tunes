@@ -1,27 +1,39 @@
 version: '3.8'
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
+  # ---- Database ----
   postgres:
     image: postgres:15-alpine
-    container_name: broken_tunes_db_dev
+    container_name: broken_tunes_db
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-eduartrob}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eduartrob}
       POSTGRES_DB: ${POSTGRES_DB:-broken_tunes}
     ports:
-    - 5432:5432
+      - 5432:5432
     volumes:
-    - postgres_data_dev:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
+    profiles:
+      - development
+      - staging
     healthcheck:
-      test:
-      - CMD-SHELL
-      - pg_isready -U ${POSTGRES_USER:-eduartrob} -d ${POSTGRES_DB:-broken_tunes}
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eduartrob} -d ${POSTGRES_DB:-broken_tunes}"]
       interval: 10s
       timeout: 5s
       retries: 5
+    logging: *default-logging
+
+  # ---- FTP Server ----
   ftp:
     image: fauria/vsftpd
-    container_name: broken_tunes_ftp_dev
+    container_name: broken_tunes_ftp
     environment:
       FTP_USER: ${FTP_USER:-ftpuser}
       FTP_PASS: ${FTP_PASS:-ftppass}
@@ -29,24 +41,29 @@ services:
       PASV_MIN_PORT: 21100
       PASV_MAX_PORT: 21110
     ports:
-    - '21:21'
-    - '20:20'
-    - 21100-21110:21100-21110
+      - '21:21'
+      - '20:20'
+      - 21100-21110:21100-21110
     volumes:
-    - ftp_data_dev:/home/vsftpd
+      - ftp_data:/home/vsftpd
     restart: unless-stopped
+    profiles:
+      - development
+      - staging
     healthcheck:
-      test:
-      - CMD-SHELL
-      - nc -z localhost 21 || exit 1
+      test: ["CMD-SHELL", "nc -z localhost 21 || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 3
+    logging: *default-logging
+
+  # ---- Backend Flask ----
   flask:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: broken_tunes_backend_dev
+      target: app
+    container_name: broken_tunes_backend
     environment:
       FLASK_ENV: ${FLASK_ENV:-development}
       FLASK_APP: app
@@ -61,43 +78,68 @@ services:
       FTP_DIR: ${FTP_DIR:-/songs}
       FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-clave_secreta_local_karla}
     ports:
-    - ${PORT:-5000}:5000
+      - ${PORT:-5000}:5000
     volumes:
-    - ./backend:/app
+      - ./backend:/app
     depends_on:
-    - postgres
-    - ftp
+      postgres:
+        condition: service_healthy
+      ftp:
+        condition: service_healthy
     restart: unless-stopped
+    profiles:
+      - development
     healthcheck:
-      test:
-      - CMD
-      - curl
-      - -f
-      - http://localhost:5000/api/health
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 10s
+    logging: *default-logging
+
+  # ---- Frontend Angular ----
   frontend:
     build:
-      context: ./frontend/broken-tunes-front
+      context: ./frontend
       dockerfile: Dockerfile
-    container_name: broken_tunes_frontend_dev
+      target: dev
+    container_name: broken_tunes_frontend
     ports:
-    - '4200:4200'
+      - '4200:4200'
     environment:
-    - NODE_ENV=development
+      - NODE_ENV=development
     depends_on:
-    - flask
+      flask:
+        condition: service_healthy
     restart: unless-stopped
+    profiles:
+      - development
     healthcheck:
-      test:
-      - CMD-SHELL
-      - curl -f http://localhost:4200 || exit 1
+      test: ["CMD-SHELL", "curl -f http://localhost:4200 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
+    logging: *default-logging
+
+  # ---- Staging Certifier (Audit Test Environment) ----
+  # Run with: docker compose --profile staging run --rm staging_certifier
+  staging_certifier:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: pytest
+    container_name: broken_tunes_staging
+    environment:
+      PYTHONPATH: /app
+      POSTGRES_HOST: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - staging
+    logging: *default-logging
+
 volumes:
-  postgres_data_dev: null
-  ftp_data_dev: null
+  postgres_data:
+  ftp_data:
