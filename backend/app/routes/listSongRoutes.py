@@ -28,15 +28,15 @@ def getListDetails(listId):
 def createList():
     userId = get_jwt_identity()
     data = request.get_json()
-    name = data.get('name')
     response, status = ListSongController.createList(userId, name)
+    cache.clear() # Invalidar caché para mostrar la nueva lista
     return jsonify(response), status
 
 @listSongBp.route('/<int:listId>', methods=['DELETE'])
 @jwt_required()
 def deleteList(listId):
-    userId = get_jwt_identity()
     response, status = ListSongController.deleteList(listId, userId)
+    cache.clear() # Invalidar caché para reflejar la eliminación
     return jsonify(response), status
 
 @listSongBp.route('/<int:listId>/songs', methods=['POST'])
@@ -45,14 +45,13 @@ def addSongToList(listId):
     userId = get_jwt_identity()
     data = request.get_json()
     songId = data.get('songId')
-    if not songId:
-        return jsonify({"error": "ID de canción requerido"}), 400
     response, status = ListSongController.addSongToList(listId, songId, userId)
+    cache.clear() # Reflejar cambios en la lista
     return jsonify(response), status
 
 @listSongBp.route('/<int:listId>/songs/<int:songId>', methods=['DELETE'])
 @jwt_required()
 def removeSongFromList(listId, songId):
-    userId = get_jwt_identity()
     response, status = ListSongController.removeSongFromList(listId, songId, userId)
+    cache.clear() # Reflejar cambios en la lista
     return jsonify(response), status
