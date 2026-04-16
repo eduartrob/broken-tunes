@@ -1,0 +1,206 @@
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #0b140e; /* Un tono verde muy oscuro para igualar tu mockup */
+}
+
+/* --- LADO IZQUIERDO: BANNER --- */
+.auth-banner {
+  flex: 1.2;
+  position: relative;
+  /* Imagen de un tocadiscos de Unsplash */
+  background-image: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(11,20,14,0.9) 100%), url('https://images.unsplash.com/photo-1603048297172-c92544798d5e?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  
+  .back-btn {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    
+    &:hover { opacity: 1; }
+  }
+
+  .banner-content {
+    max-width: 600px;
+    
+    h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    
+    p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+    }
+  }
+}
+
+/* --- LADO DERECHO: FORMULARIO --- */
+.auth-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #0b140e; /* El color de fondo verde oscuro del diseño */
+
+  .form-container {
+    width: 100%;
+    max-width: 400px;
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+
+      h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+      p {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+    }
+
+    .input-group {
+      margin-bottom: 24px;
+
+      label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+
+      .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.08); /* Fondo gris oscuro translúcido */
+        border-radius: 8px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        transition: border-color 0.2s;
+
+        &:focus-within {
+          border-color: var(--accent);
+        }
+
+        .icon {
+          width: 20px;
+          height: 20px;
+          color: #888;
+        }
+
+        input {
+          flex: 1;
+          background: transparent;
+          border: none;
+          padding: 14px 12px;
+          color: #fff;
+          font-size: 0.95rem;
+          outline: none;
+
+          &::placeholder {
+            color: #666;
+          }
+        }
+
+        .icon-action {
+          width: 20px;
+          height: 20px;
+          color: #888;
+          cursor: pointer;
+          transition: color 0.2s;
+          
+          &:hover { color: #fff; }
+        }
+      }
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 24px;
+      
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        
+        &:hover { text-decoration: underline; }
+      }
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--accent);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: background-color 0.2s, transform 0.1s;
+
+      &:hover {
+        background-color: var(--accent-hover);
+      }
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+
+    .auth-footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        
+        &:hover { text-decoration: underline; }
+      }
+    }
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+  .auth-banner {
+    display: none; /* Ocultamos la imagen en móviles para dar prioridad al login */
+  }
+  .auth-panel {
+    padding: 20px;
+  }
+}

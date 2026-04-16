@@ -1,0 +1,68 @@
+services:
+  flask:
+    build: .
+    container_name: broken_tunes_api
+    restart: always
+    env_file: ../.env
+    environment:
+      FLASK_ENV: dev
+      PYTHONPATH: /app
+    ports:
+    - 5000:5000
+    depends_on:
+    - postgres
+    volumes:
+    - .:/app
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:5000/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+  postgres:
+    image: postgres:16-alpine
+    container_name: broken_tunes_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+    - 5432:5432
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER:-eduartrob} -d ${POSTGRES_DB:-broken_tunes}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  ftp:
+    image: fauria/vsftpd
+    container_name: broken_tunes_ftp
+    restart: always
+    environment:
+      FTP_USER: ${FTP_USER:-ftpuser}
+      FTP_PASS: ${FTP_PASS:-ftppass}
+      PASV_MIN_PORT: 21100
+      PASV_MAX_PORT: 21110
+    ports:
+    - '21:21'
+    - 21100-21110:21100-21110
+    volumes:
+    - ftp_songs:/home/vsftpd/${FTP_USER:-ftpuser}
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - nc -z localhost 21 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  postgres_data: null
+  ftp_songs: null
