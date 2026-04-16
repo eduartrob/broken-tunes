@@ -1,7 +1,4 @@
-# Stage 1: Hadolint (Linting de Dockerfile)
-FROM hadolint/hadolint:latest-alpine AS hadolint-bin
-
-# Stage 2: Base (Entorno común)
+# Stage 1: Base (Entorno común)
 FROM python:3.12-slim-bookworm AS base
 
 # Evitar que pip se queje por root y optimizar variables
