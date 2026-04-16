@@ -35,7 +35,7 @@ jobs:
           failure-threshold: error
 
   security:
-    name: Security Scan (Snyk)
+    name: Security Scan (Snyk) # Issue #120
     runs-on: ubuntu-latest
     needs: lint
     steps:
