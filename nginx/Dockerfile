@@ -1,6 +1,6 @@
 # nginx/Dockerfile
 # Imagen ligera de Nginx para actuar como Reverse Proxy
-FROM nginx:1.27-alpine
+FROM nginx:1.27.0-alpine
 
 # Eliminar configuración por defecto
 RUN rm /etc/nginx/conf.d/default.conf

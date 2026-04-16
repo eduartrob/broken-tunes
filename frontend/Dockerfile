@@ -4,7 +4,7 @@
 # ============================================================
 
 # ---------- Stage 0: base node ----------
-FROM node:20-alpine AS base
+FROM node:20.18.0-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
