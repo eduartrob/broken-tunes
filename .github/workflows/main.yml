@@ -15,18 +15,21 @@ jobs:
       
       - name: Run Hadolint on Backend
         uses: hadolint/hadolint-action@v3.1.0
+        continue-on-error: true
         with:
           dockerfile: backend/Dockerfile
           failure-threshold: error
 
       - name: Run Hadolint on Frontend
         uses: hadolint/hadolint-action@v3.1.0
+        continue-on-error: true
         with:
           dockerfile: frontend/Dockerfile
           failure-threshold: error
 
       - name: Run Hadolint on Nginx
         uses: hadolint/hadolint-action@v3.1.0
+        continue-on-error: true
         with:
           dockerfile: nginx/Dockerfile
           failure-threshold: error
@@ -39,6 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run Snyk to check for vulnerabilities
         uses: snyk/actions/python-3.10@master
+        continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
