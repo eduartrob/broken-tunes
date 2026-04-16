@@ -18,7 +18,9 @@ venv/
 .pytest_cache/
 
 # Documentación local
-# docs/
+docs/
+entregables/
+backlog_equipo_f.json
 
 # Scripts de utilidad personal (no parte del proyecto)
 md_to_docx.py
